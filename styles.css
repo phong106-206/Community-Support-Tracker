@@ -1,0 +1,137 @@
+html,
+body {
+
+    font-family: 'Google Sans', Arial, Helvetica, sans-serif;
+    font-size: medium;
+    background-color: #598392;
+    margin: 0;
+    line-height: 1.6;
+}
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eff6e0;
+    color: #01161E;
+    padding: 24px 15px;
+    border: 2px solid #01161E;
+    border-bottom: 4px solid #01161E;
+}
+header h1{
+    margin: 0;
+}
+
+header p{
+    margin: 5px 0 0;
+}
+
+
+header img {
+    width: 100px;
+    height: auto;
+}
+.site-nav{
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: #AEC3B0;
+    padding: 12px;
+    border-left: 3px solid #01161E;
+    border-right: 3px solid #01161E;
+    border-bottom: 4px solid #01161E;
+}
+
+.site-nav a{
+    color: #124559;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+}
+
+.site-nav a:hover{
+    color: #899878;
+    text-decoration: underline;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    min-height: 400px;
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #EFF6E0;
+    border: 3px solid #01161E;
+    border-bottom: 4px solid #01161E;
+}
+
+main h2{
+    color: #124559;
+}
+
+.site-footer{
+    background-color: #EFF6E0;
+    color: #01161E;
+    text-align: center;
+    padding: 15px;
+    margin-top: 35px;
+    border: 3px solid #01161E;
+    border-bottom: 4px solid #01161E;
+}
+
+/* Media Query */
+
+@media (min-width: 1200px) {
+    main {
+        max-width: 1100px;
+    }
+}
+
+@media (max-width: 640px) {
+    header img {
+        width: 80px;
+    }
+
+    header {
+        gap: 15px;
+    }
+
+    .site-nav {
+        gap: 5px;
+    }
+
+    main {
+        width: 95%;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    header {
+        gap: 10px;
+        padding: 15px 10px;
+    }
+
+    header img {
+        width: 60px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .site-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    main {
+        width: 98%;
+        padding: 10px;
+    }
+}
