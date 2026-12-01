@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Community Support Tracker
 
     The Community Support Tracker is a web application developed for 
@@ -26,3 +27,7 @@
     - Jest
     - Git and GitHub
     - Browser localStorage
+=======
+# Community-Support-Tracker
+A web application to track community donations, volunteer hours and event 
+>>>>>>> 39b6c1e126812d2311a6d9f2136c252322fef3f2
