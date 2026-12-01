@@ -13,9 +13,9 @@
 
 ## Group members
 
-    - Phong Nguyen
-    - Christopher Kuharski
-    - Jeremy Fuentes Rivera Ramirez
+    - Phong Nguyen: Phong will be working on the Volunteer Hours Tracker.
+    - Christopher Kuharski: Christopher will be working on the Donation Tracker.
+    - Jeremy Fuentes Rivera Ramirez: Jeremy will be working on the Event Sign up.
 
 ## Technologies
 
