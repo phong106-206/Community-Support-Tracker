@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="volunteer_hours.js" defer></script>
     <title>Community Support Tracker</title>
 </head>
 <body>
     <header>
-        <img src="images/logo_topleft.png" alt="Yarrow-Mullein Bank Logo">
+        <img src="../images/logo_topleft.png" alt="Yarrow-Mullein Bank Logo">
         <div class = "title">
             <h1>Yarrow-Mullein Bank</h1>
             <p>Community Support Tracker</p>
@@ -16,15 +17,55 @@
     </header>
 
     <nav class="site-nav">
-        <a href="template.html">Home</a>
-        <a href="Donation Tracker Component/donation_tracker.html">Donation Tracker</a>
-        <a href="Volunteer Hours Tracker Component/volunteer_hours.html">Volunteer Hours Tracker</a>
-        <a href="Event Signup Component/event_signup.html"> Event Signup</a>
+        <a href="../template.html">Home</a>
+        <a href="../Donation Tracker Component/donation_tracker.html">Donation Tracker</a>
+        <a href="../Volunteer Hours Tracker Component/volunteer_hours.html">Volunteer Hours Tracker</a>
+        <a href="../Event Signup Component/event_signup.html">Event Signup</a>
     </nav>
 
     <main>
-        <h2>Welcome to Community Support Tracker</h2>
-        <p>Use the navigation above to manage community donations, volunteer hours and event signups.</p>
+        <section>
+            <h2>Volunteer Hours Tracker</h2>
+            <p>Record your volunteer hours and share your experience with the community.</p>
+        </section>
+
+        <section class="form-section">
+            <h2>Log Volunteer Hours</h2>
+            <form id="volunteer-form">
+                <div class="form-group">
+                    <label for="volunteer-charity">Charity Name:</label>
+                    <input type="text" id="volunteer-charity" name="charityName">
+                    <span id="charity-error" class="error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="volunteer-hours">Hours Volunteered:</label>
+                    <input type="number" id="volunteer-hours" name="hours">
+                    <span id="hours-error" class="error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="volunteer-date">Date:</label>
+                    <input type="date" id="volunteer-date" name="date">
+                    <span id="date-error" class="error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience-rating">Volunteer Experience Rating:</label>
+                    <select id="experience-rating" name="rating">
+                        <option value="">--Select a rating--</option>
+                        <option value="1">1 Star</option>
+                        <option value="2">2 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="5">5 Stars</option>
+                    </select>
+                    <span id="rating-error" class="error"></span>
+                </div>
+
+                <button type="submit">Add Volunteer Hours</button>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer">
