@@ -7,8 +7,13 @@
 // Setup for event listeners
 
 
-// const load = () => {}
+const load = () => {
+    hide_all_errors();
 
+    document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
+    // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
+    // document.getElementById("delete_row").addEventListener("click", delete_button)
+}
 
 
 // Clear row of data
@@ -29,7 +34,14 @@ const hide_all_errors = () => {
     }
 }
 
+const formFieldHasInput = (fieldElement) => {
 
+    if (fieldElement.value == null || fieldElement.value.trim() == "") {
+        return false;
+    }
+    return true;
+
+};
 
 
 // Form Error Validation
@@ -43,14 +55,14 @@ const validate = (e) => {
     // Determine if the form has errors.
 
     if (form_has_errors()) {
-
+        console.log("Form submission denied")
         return false;
     }
     console.log("Validation Pass")
     
     // Run data collection and table writing function
 
-    checkData();
+    // checkData();
 
     return false;
 }
@@ -73,64 +85,73 @@ const resetLine = (e) => {
 }
 
 
-const donation_name_form_has_error = () => {
+const form_has_errors = () => {
     let errorFlag = false
 
     const requiredTextField = ["charity_name"]
 
-    for (const field of requiredTestField) {
+    for (const field of requiredTextField) {
+        let textField = document.getElementById(field)
+
+        console.log(textField)
+
+        //Determind if the field has input
+        if (!formFieldHasInput(textField)) {
+
         document.getElementById(field + "_error").style.display = "block"
         if (!errorFlag) {
-            requiredTextField.focus()
+            textField.focus()
         }
         // Bring up flag indicating there is a validation error for name.
         errorFlag = true
     }
-
+}
 
 
     // Regular Expression for validating Donation Date (YYYY-MM-DD)
 
-    let regex_date = new RegExp("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$");
-
-    // Donation Date
-
-    let date_birth= document.getElementById("charity_donation_date")
-    let date_birth_value = date_birth.ariaValueMax.trim();
-
-    if (!regex_date_birth.test(date_birth_value)) {
-        document.getElementById("donation_charity_date_error").style.display = "block"
-
-        // Determine if this is the first error
-
-        if(!errorFlag) {
-            date_birth.focus()
-            date_birth.select()
-
-        }
-        errorFlag = true;
-    }
-
-
-    let regex_amount = new RegExp("^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$");
+    let regex_amount = new RegExp("^\\$?(0|[1-9]\\d{0,2}(,\d{3})*|[1-9]\d*)(\\.\\d{2})?$");
 
     // Donation Amount
 
     let donation_amount= document.getElementById("charity_currency_amount")
     let donation_amount_value = donation_amount.value.trim();
 
-    if (!regex_date_birth.test(donation_amount_value)) {
-        document.getElementById("donation_charity_error").style.display = "block"
+    if (!regex_amount.test(donation_amount_value)) {
+        document.getElementById("charity_amount_error").style.display = "block"
 
         // Determine if this is the first error
         if (!errorFlag) {
-            date_birth.focus()
-            date_birth.select()
+            donation_amount.focus()
+            donation_amount.select()
+        }
+        errorFlag = true;
+    }
+
+    let regex_date = new RegExp("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$");
+
+    // Donation Date
+
+    let donation_date= document.getElementById("charity_donation_date")
+    let donation_date_value = donation_date.value.trim();
+
+    if (!regex_date.test(donation_date_value)) {
+        document.getElementById("charity_date_error").style.display = "block"
+
+        // Determine if this is the first error
+
+        if(!errorFlag) {
+            donation_date.focus()
+            donation_date.select()
+
         }
         errorFlag = true;
     }
 
 
+    return errorFlag;
 
 
 }
+
+document.addEventListener("DOMContentLoaded", load);

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/styles.css">
-    <script src="script.js"></script>
+    <script src="donation_tracker.js"></script>
     <title>Community Support Tracker</title>
 </head>
 <body>
@@ -28,38 +28,38 @@
         <p>Use the navigation above to manage community donations, volunteer hours and event signups.</p>
 
 
-        <form method="post" id="bank_donation_tracker_forms" action="http://httpbin.org/post"
+        <form method="post" id="bank_donation_tracker_forms" action="http://httpbin.org/post">
             <fieldset>
                 <legend> Charity Donation Tracker</legend>
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_name" class="donation_tracker">Charity Name:</label>
                         <input type="text" id="charity_name" name="charity_name" placeholder="e.g. Children's Hospital" autofocus>
-                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
-                            *Please enter the name of the receiving Charity. -->
+                        <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
+                            *Please enter the name of the receiving Charity.
                         </span>
                     </div>
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_currency_amount" class="donation_tracker">Donation Amount:</label>
                         <input type="number" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. $100.00">
-                        <!-- <span class="donation_charity_amount_error error" id="charity_amount_error" aria-live="polite">
-                            *Please enter the amount you donated. -->
+                        <span class="donation_charity_amount_error error" id="charity_amount_error" aria-live="polite">
+                            *Please enter the amount you donated.
                         </span>
                     </div>
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_donation_date" class="donation_tracker">Date of Donation:</label>
-                        <input type="test" id="charity_donation_date" name="charity_donation_date" placeholder="DD-MM-YYYY">
-                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
-                            *Please enter the date the donation was sent. -->
+                        <input type="text" id="charity_donation_date" name="charity_donation_date" placeholder="DD-MM-YYYY">
+                        <span class="donation_charity_date_error error" id="charity_date_error" aria-live="polite">
+                            *Please enter the date the donation was sent.
                         </span>
                     </div>
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_comment_message" class="donation_tracker">Donation Comment/Message:</label>
                         <input type="text" id="charity_comment_message" name="charity_comment_message" placeholder="e.g. In Memory of ...">
-                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
+                        <!-- <span class="donation_charity_comment_error error" id="charity_name_error" aria-live="polite">
                             *NO ERROR REQUIRED -->
                         </span>
                     </div>
@@ -79,7 +79,7 @@
                         <th>Donation Amount</th>
                         <th>Date of Donation</th>
                         <th>Donation Comment/Message</th>
-                        <td class="delete_row"></td>
+                        <td id="delete_row"></td>
                     </tr>
                 </thead>
                 <tbody id="donation_line_input"> </tbody>
@@ -91,7 +91,7 @@
                         <td>$999.99</td>
                         <td>2026-12-12</td>
                         <td>Lets do this Gigga!</td>
-                        <td class="delete_row"></td>
+                        <td class="delete_row_2"></td>
                     </tr>
                         
                 </tbody>
