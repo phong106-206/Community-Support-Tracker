@@ -23,46 +23,39 @@ const validate = (e) => {
  */
 const formHasErrors = () => {
 	let errorFlag = false;
+	const requiredTextFields = ["ename", "rname", "email"];
 
-	errorFlag = checkEmptyField("ename", errorFlag);
-	errorFlag = checkEmptyField("rname", errorFlag);
-	errorFlag = checkEmptyField("email", errorFlag);
+	// Show an error for each empty text field
+	for (const id of requiredTextFields) {
+		if (!formFieldHasInput(document.getElementById(id))) {
+			errorFlag = showError(id, errorFlag);
+		}
+	}
 
-	// Validate the email format
+	// Validate the email format (only if the field is not empty)
 	const emailField = document.getElementById("email");
 	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-	if (!emailRegex.test(emailField.value.trim())) {
-		errorFlag = showError(emailField, errorFlag);
+	if (formFieldHasInput(emailField) && !emailRegex.test(emailField.value.trim())) {
+		errorFlag = showError("email", errorFlag);
 	}
 
 	// Validate the role dropdown
 	const roles = document.getElementById("roles");
 
 	if (roles.value === "") {
-		errorFlag = showError(roles, errorFlag);
-	}
-
-	return errorFlag;
-};
-
-// Shows an error if a text field is empty
-const checkEmptyField = (id, errorFlag) => {
-	const textField = document.getElementById(id);
-
-	if (!formFieldHasInput(textField)) {
-		return showError(textField, errorFlag);
+		errorFlag = showError("roles", errorFlag);
 	}
 
 	return errorFlag;
 };
 
 // Displays the error message and focuses the first invalid field
-const showError = (field, errorFlag) => {
-	document.getElementById(field.id + "-error").style.display = "block";
+const showError = (id, errorFlag) => {
+	document.getElementById(id + "-error").style.display = "block";
 
 	if (!errorFlag) {
-		field.focus();
+		document.getElementById(id).focus();
 	}
 
 	return true;
