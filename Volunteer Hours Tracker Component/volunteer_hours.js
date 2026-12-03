@@ -18,3 +18,8 @@ const formFieldHasInput = (fieldElement) => {
 
     return true;
 }
+
+const showError = (errorId, message) => {
+    document.getElementById(errorId).textContent = message;
+    document.getElementById(errorId).style.display = "block";
+}
