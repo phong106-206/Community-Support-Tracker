@@ -4,6 +4,11 @@
     Christopher Kuharski
 */
 
+// Create Temp Object
+
+let temporaryObjectLog = {}
+
+
 // Setup for event listeners
 
 
@@ -47,7 +52,6 @@ const formFieldHasInput = (fieldElement) => {
 // Form Error Validation
 
 const validate = (e) => {
-    console.log("Form submissions denied.")
     e.preventDefault();
 
     hide_all_errors();
@@ -58,17 +62,30 @@ const validate = (e) => {
         console.log("Form submission denied")
         return false;
     }
-    console.log("Validation Pass")
     
-    // Run data collection and table writing function
+    temporaryObjectLog = processDonation(
+        document.getElementById("charity_name").value,
+        document.getElementById("charity_currency_amount").value,
+        document.getElementById("charity_donation_date").value,
+        document.getElementById("charity_comment_message").value,
+    )
 
-    // checkData();
+    document.getElementById("bank_donation_tracker_forms").reset()
+    return true;
+}
 
-    return false;
+const processDonation = (charityname, amount, date, comment) => {
+    
+    let donationLog = {
+        charityname: charityname.trim(),
+        amount: amount.trim(),
+        date: date,
+        comment: comment
+    }
+    return donationLog
 }
 
 // Delete line validation
-
 
 const resetLine = (e) => {
     if (confirm("Are you sure you want to remove this donation?")) {
@@ -110,7 +127,7 @@ const form_has_errors = () => {
 
     // Regular Expression for validating Donation Date (YYYY-MM-DD)
 
-    let regex_amount = new RegExp("^\\$?(0|[1-9]\\d{0,2}(,\d{3})*|[1-9]\d*)(\\.\\d{2})?$");
+    let regex_amount = /^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$/;
 
     // Donation Amount
 
@@ -128,7 +145,7 @@ const form_has_errors = () => {
         errorFlag = true;
     }
 
-    let regex_date = new RegExp("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$");
+    let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
 
     // Donation Date
 
