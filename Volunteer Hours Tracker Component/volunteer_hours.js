@@ -60,7 +60,7 @@ const formHasErrors = () => {
         errorFlag = true;
     }
 
-    // Check volunteer hours.
+    // Check volunteer hours
     let hours = document.getElementById("volunteer-hours").value;
 
     if (hours != "") {
@@ -76,6 +76,27 @@ const formHasErrors = () => {
             errorFlag = true;
         }
     }
+
+    // Check experience rating.
+    let rating = document.getElementById("experience-rating").value;
+
+    if (rating != "") {
+
+        if (isNaN(Number(rating)) ||
+            Number(rating) < 1 ||
+            Number(rating) > 5 ||
+            Number(rating) % 1 != 0
+        ) {
+            showError("rating-error", "Experience rating must be a whole number from 1 to 5");
+
+            if (!errorFlag) {
+                document.getElementById("experience-rating").focus();
+            }
+            errorFlag = true;
+        }
+    }
+
+    return errorFlag;
 }
 
 // Check required field function
