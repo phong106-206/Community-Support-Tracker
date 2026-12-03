@@ -11,6 +11,19 @@ const validate = (e) => {
     e.preventDefault();
 }
 
+// Process volunteer data
+const processVolunteer = (charityName, hours, date, rating) => {
+
+    let volunteerLog = {
+        id: Date.now(),
+        charityName: charityName.trim(),
+        hours: Number(hours),
+        date: date,
+        rating: Number(rating)
+    }
+    return volunteerLog;
+}
+
 // Form validation
 const formHasErrors = () => {
     let errorFlag = false;
