@@ -47,6 +47,18 @@ const formHasErrors = () => {
             errorFlag = true;
         }
     }
+
+    // Check charity name
+    let charityName = document.getElementById("volunteer-charity").value;
+
+    if (charityName.trim() == "") {
+        showError("charity-error", "Charity name cannot contain only spaces.");
+
+        if (!errorFlag) {
+            document.getElementById("volunteer-charity").focus();
+        }
+        errorFlag = true;
+    }
 }
 
 // Check required field function
