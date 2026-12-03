@@ -11,6 +11,11 @@ const validate = (e) => {
     e.preventDefault();
 }
 
+// Form validation
+const formHasErrors = () => {
+
+}
+
 // Check required field function
 const formFieldHasInput = (fieldElement) => {
 
