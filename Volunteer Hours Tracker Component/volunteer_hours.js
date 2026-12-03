@@ -3,12 +3,37 @@ let temporaryVolunteerLog = {};
 
 // Load function
 const load = () => {
-
+    hideAllErrors();
+    document.getElementById("volunteer-form").addEventListener("submit", validate);
 }
 
 // Validate form function
 const validate = (e) => {
     e.preventDefault();
+
+    hideAllErrors();
+
+    // Check if the form contains errors
+    if (formHasErrors()) {
+        return false;
+    }
+
+    // Create a temporary volunteer object
+    temporaryVolunteerLog = processVolunteer(
+        document.getElementById("volunteer-charity").value,
+        document.getElementById("volunteer-hours").value,
+        document.getElementById("volunteer-date").value,
+        document.getElementById("experience-rating").value
+    );
+
+    // Clear the form
+    document.getElementById("volunteer-form").reset();
+
+    hideAllErrors();
+
+    document.getElementById("volunteer-charity").focus();
+
+    return true;
 }
 
 // Process volunteer data
@@ -64,8 +89,8 @@ const formHasErrors = () => {
     // Check charity name
     let charityName = document.getElementById("volunteer-charity").value;
 
-    if (charityName.trim() == "") {
-        showError("charity-error", "Charity name cannot contain only spaces.");
+    if (!charityName == "" && charityName.trim() == "") {
+        showError("charity-error", "Charity name cannot contain only spaces");
 
         if (!errorFlag) {
             document.getElementById("volunteer-charity").focus();
@@ -139,3 +164,9 @@ const hideAllErrors = () => {
         field.textContent = "";
     }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // STAGE ONE: Set up form validation
+    load();
+})
