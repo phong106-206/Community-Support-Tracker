@@ -89,7 +89,7 @@ const formHasErrors = () => {
     // Check charity name
     let charityName = document.getElementById("volunteer-charity").value;
 
-    if (!charityName == "" && charityName.trim() == "") {
+    if (charityName != "" && charityName.trim() == "") {
         showError("charity-error", "Charity name cannot contain only spaces");
 
         if (!errorFlag) {
