@@ -28,11 +28,84 @@
         <p>Use the navigation above to manage community donations, volunteer hours and event signups.</p>
 
 
+        <form method="post" id="bank_donation_tracker_forms" action="http://httpbin.org/post"
+            <fieldset>
+                <legend> Charity Donation Tracker</legend>
 
-        <form method="post" id="bank_donation_tracker" action="http://httpbin.org/post"
+                    <div class="donation_charity_information_forms">
+                        <label for="charity_name" class="donation_tracker">Charity Name:</label>
+                        <input type="text" id="charity_name" name="charity_name" placeholder="e.g. Children's Hospital" autofocus>
+                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
+                            *Please enter the name of the receiving Charity. -->
+                        </span>
+                    </div>
 
+                    <div class="donation_charity_information_forms">
+                        <label for="charity_currency_amount" class="donation_tracker">Donation Amount:</label>
+                        <input type="number" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. $100.00">
+                        <!-- <span class="donation_charity_amount_error error" id="charity_amount_error" aria-live="polite">
+                            *Please enter the amount you donated. -->
+                        </span>
+                    </div>
+
+                    <div class="donation_charity_information_forms">
+                        <label for="charity_donation_date" class="donation_tracker">Date of Donation:</label>
+                        <input type="date" id="charity_donation_date" name="charity_donation_date">
+                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
+                            *Please enter the date the donation was sent. -->
+                        </span>
+                    </div>
+
+                    <div class="donation_charity_information_forms">
+                        <label for="charity_comment_message" class="donation_tracker">Donation Comment/Message:</label>
+                        <input type="text" id="charity_comment_message" name="charity_comment_message" placeholder="e.g. In Memory of ...">
+                        <!-- <span class="donation_charity_name_error error" id="charity_name_error" aria-live="polite">
+                            *NO ERROR REQUIRED -->
+                        </span>
+                    </div>
+            </fieldset>
+
+            <fieldset id ="form_actions">
+                <button type="submit">Submit Donation</button>
+                
+            </fieldset>
+        </form>
         
+        <div class="donation_table_container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Charity Name</th>
+                        <th>Donation Amount</th>
+                        <th>Date of Donation</th>
+                        <th>Donation Comment/Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gigga Hospital</td>
+                        <td>$999.99</td>
+                        <td>2026-12-12</td>
+                        <td>Lets do this Gigga!</td>
+                    </tr>
+                        <button type="button" class="delete_button">Delete</button>
+                </tbody>
 
+
+
+
+
+
+
+
+
+
+            </table>
+
+            <fieldset id ="table_actions">
+                <button type="delete">Delete</button>
+            </fieldset>
+        
 
 
 
