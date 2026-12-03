@@ -13,7 +13,40 @@ const validate = (e) => {
 
 // Form validation
 const formHasErrors = () => {
+    let errorFlag = false;
 
+    // List of required fields
+    const requiredFields = [
+        "volunteer-charity",
+        "volunteer-hours",
+        "volunteer-date",
+        "experience-rating"
+    ];
+
+    // Check all required fields
+    for (const field of requiredFields) {
+
+        let input = document.getElementById(field);
+
+        if (!formFieldHasInput(input)) {
+
+            if (field == "volunteer-charity") {
+                showError("charity-error", "Please enter the charity name");
+            } else if (field == "volunteer-hours") {
+                showError("hours-error", "Please enter the volunteer hours");
+            } else if (field == "volunteer-date") {
+                showError("date-error", "Please select the volunteer date");
+            } else if (field == "experience-rating") {
+                showError("rating-error", "Please select your experience rating");
+            }
+
+            // Focus on the first field with an error
+            if (!errorFlag) {
+                input.focus();
+            }
+            errorFlag = true;
+        }
+    }
 }
 
 // Check required field function
