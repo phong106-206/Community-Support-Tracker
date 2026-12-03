@@ -59,6 +59,23 @@ const formHasErrors = () => {
         }
         errorFlag = true;
     }
+
+    // Check volunteer hours.
+    let hours = document.getElementById("volunteer-hours").value;
+
+    if (hours != "") {
+        if (isNaN(Number(hours)) ||
+            !isFinite(Number(hours)) ||
+            Number(hours) <= 0
+        ) {
+            showError("hours-error", "Hours must be a valid number greater than 0");
+
+            if (!errorFlag) {
+                document.getElementById("volunteer-hours").focus();
+            }
+            errorFlag = true;
+        }
+    }
 }
 
 // Check required field function
