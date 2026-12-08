@@ -1,0 +1,26 @@
+{
+  "name": "community-support-tracker-project",
+  "version": "1.0.0",
+  "description": "The Community Support Tracker is a web application developed for \r     Yarrow-Mullein Bank to manage and track its community support activities.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phong106-206/Community-Support-Tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/phong106-206/Community-Support-Tracker/issues"
+  },
+  "homepage": "https://github.com/phong106-206/Community-Support-Tracker#readme",
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jsdom": "^31.0.1"
+  }
+}

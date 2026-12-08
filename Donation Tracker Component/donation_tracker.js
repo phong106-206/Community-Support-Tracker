@@ -9,6 +9,7 @@
 let temporaryObjectLog = {}
 
 
+
 // Setup for event listeners
 
 
@@ -23,11 +24,11 @@ const load = () => {
 
 // Clear row of data
 
-const delete_button = () => {
-    document.getElementById("button").innerHTML = ""
-    localStorage.removeItem("data_mark")
-    document.getElementById("delete_row").style.display = "none"
-}
+// const delete_button = () => {
+//     document.getElementById("button").innerHTML = ""
+//     localStorage.removeItem("data_mark")
+//     document.getElementById("delete_row").style.display = "none"
+// }
 
 
 // Reset all errors messages on the page.
@@ -71,7 +72,7 @@ const validate = (e) => {
     )
 
     document.getElementById("bank_donation_tracker_forms").reset()
-    return true;
+    return false;
 }
 
 const processDonation = (charityname, amount, date, comment) => {
@@ -87,19 +88,19 @@ const processDonation = (charityname, amount, date, comment) => {
 
 // Delete line validation
 
-const resetLine = (e) => {
-    if (confirm("Are you sure you want to remove this donation?")) {
-        hide_all_errors();
-        document.getElementById("charity_name").focus();
-        return true;
-    }
+// const resetLine = (e) => {
+//     if (confirm("Are you sure you want to remove this donation?")) {
+//         hide_all_errors();
+//         document.getElementById("charity_name").focus();
+//         return true;
+//     }
 
     // Prevent form from resetting
-    e.preventDefault();
+//     e.preventDefault();
 
-    return false;
+//     return false;
 
-}
+// }
 
 
 const form_has_errors = () => {
@@ -171,4 +172,20 @@ const form_has_errors = () => {
 
 }
 
+const getTemporaryObject = () => {
+    return temporaryObjectLog;
+}
+
+
+
 document.addEventListener("DOMContentLoaded", load);
+
+if (typeof window !== "undefined") {
+    module.exports = {
+        load,
+        getTemporaryObject,
+        form_has_errors,
+        validate,
+        processDonation
+    };
+}

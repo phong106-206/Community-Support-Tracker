@@ -1,0 +1,189 @@
+(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+/*
+    Donatation Tracker Assignment 5
+    December 2, 2026
+    Christopher Kuharski
+*/
+
+// Create Temp Object
+
+let temporaryObjectLog = {}
+
+const getTemporaryObject = () => {
+    return temporaryObjectLog;
+}
+
+// Setup for event listeners
+
+
+const load = () => {
+    hide_all_errors();
+
+    document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
+    // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
+    // document.getElementById("delete_row").addEventListener("click", delete_button)
+}
+
+
+// Clear row of data
+
+const delete_button = () => {
+    document.getElementById("button").innerHTML = ""
+    localStorage.removeItem("data_mark")
+    document.getElementById("delete_row").style.display = "none"
+}
+
+
+// Reset all errors messages on the page.
+
+const hide_all_errors = () => {
+    let errorFields = document.getElementsByClassName("error")
+    for (const field of errorFields) {
+        field.style.display = "none"
+    }
+}
+
+const formFieldHasInput = (fieldElement) => {
+
+    if (fieldElement.value == null || fieldElement.value.trim() == "") {
+        return false;
+    }
+    return true;
+
+};
+
+
+// Form Error Validation
+
+const validate = (e) => {
+    e.preventDefault();
+
+    hide_all_errors();
+
+    // Determine if the form has errors.
+
+    if (form_has_errors()) {
+        console.log("Form submission denied")
+        return false;
+    }
+    
+    temporaryObjectLog = processDonation(
+        document.getElementById("charity_name").value,
+        document.getElementById("charity_currency_amount").value,
+        document.getElementById("charity_donation_date").value,
+        document.getElementById("charity_comment_message").value,
+    )
+
+    document.getElementById("bank_donation_tracker_forms").reset()
+    return true;
+}
+
+const processDonation = (charityname, amount, date, comment) => {
+    
+    let donationLog = {
+        charityname: charityname.trim(),
+        amount: amount.trim(),
+        date: date,
+        comment: comment
+    }
+    return donationLog
+}
+
+// Delete line validation
+
+const resetLine = (e) => {
+    if (confirm("Are you sure you want to remove this donation?")) {
+        hide_all_errors();
+        document.getElementById("charity_name").focus();
+        return true;
+    }
+
+    // Prevent form from resetting
+    e.preventDefault();
+
+    return false;
+
+}
+
+
+const form_has_errors = () => {
+    let errorFlag = false
+
+    const requiredTextField = ["charity_name"]
+
+    for (const field of requiredTextField) {
+        let textField = document.getElementById(field)
+
+        console.log(textField)
+
+        //Determind if the field has input
+        if (!formFieldHasInput(textField)) {
+
+        document.getElementById(field + "_error").style.display = "block"
+        if (!errorFlag) {
+            textField.focus()
+        }
+        // Bring up flag indicating there is a validation error for name.
+        errorFlag = true
+    }
+}
+
+
+    // Regular Expression for validating Donation Date (YYYY-MM-DD)
+
+    let regex_amount = /^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$/;
+
+    // Donation Amount
+
+    let donation_amount= document.getElementById("charity_currency_amount")
+    let donation_amount_value = donation_amount.value.trim();
+
+    if (!regex_amount.test(donation_amount_value)) {
+        document.getElementById("charity_amount_error").style.display = "block"
+
+        // Determine if this is the first error
+        if (!errorFlag) {
+            donation_amount.focus()
+            donation_amount.select()
+        }
+        errorFlag = true;
+    }
+
+    let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
+
+    // Donation Date
+
+    let donation_date= document.getElementById("charity_donation_date")
+    let donation_date_value = donation_date.value.trim();
+
+    if (!regex_date.test(donation_date_value)) {
+        document.getElementById("charity_date_error").style.display = "block"
+
+        // Determine if this is the first error
+
+        if(!errorFlag) {
+            donation_date.focus()
+            donation_date.select()
+
+        }
+        errorFlag = true;
+    }
+
+
+    return errorFlag;
+
+
+}
+
+document.addEventListener("DOMContentLoaded", load);
+
+if (typeof window !== "undefined") {
+    module.exports = {
+        load,
+        getTemporaryObject,
+        form_has_errors,
+        validate,
+        processDonation
+    };
+}
+},{}]},{},[1]);
