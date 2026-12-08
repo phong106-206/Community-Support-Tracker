@@ -170,3 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // STAGE ONE: Set up form validation
     load();
 })
+
+if (typeof module !== "undefined") {
+    module.exports = {
+        formHasErrors,
+        processVolunteer
+    };
+}
