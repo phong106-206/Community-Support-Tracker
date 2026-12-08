@@ -53,7 +53,7 @@ const formFieldHasInput = (fieldElement) => {
 // Form Error Validation
 
 const validate = (e) => {
-    e.preventDefault();
+    // e.preventDefault();
 
     hide_all_errors();
 
@@ -72,7 +72,7 @@ const validate = (e) => {
     )
 
     document.getElementById("bank_donation_tracker_forms").reset()
-    return false;
+    return true;
 }
 
 const processDonation = (charityname, amount, date, comment) => {
