@@ -183,7 +183,7 @@ const getSignupData = (eventName, representativeName, email, role) => ({
  * return:  It does not return a value
  */
 const saveSignupData = () => {
-	signupData = getSignupData(
+	let signupData = getSignupData(
 		document.getElementById("ename").value,
 		document.getElementById("rname").value,
 		document.getElementById("email").value,
