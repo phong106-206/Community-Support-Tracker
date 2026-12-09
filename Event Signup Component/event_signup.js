@@ -19,18 +19,13 @@ const validate = (e) => {
 	hideAllErrors();
 
 	if (formHasErrors()) {
-		e.preventDefault();
+		// Irrelevant since it will be cancelled regardless of errors
+		// e.preventDefault();
 		return false;
 	}
 
-	signupData = getSignupData(
-		document.getElementById("ename").value,
-		document.getElementById("rname").value,
-		document.getElementById("email").value,
-		document.getElementById("roles").value
-	);
-	// Printing out the signup data
-	console.log(signupData);
+	saveSignupData();
+
 	return true;
 };
 
@@ -182,6 +177,21 @@ const getSignupData = (eventName, representativeName, email, role) => ({
 	role: role
 });
 
+/*
+ * Reads the values from the form fields and stores them in signupData.
+ *
+ * return:  It does not return a value
+ */
+const saveSignupData = () => {
+	signupData = getSignupData(
+		document.getElementById("ename").value,
+		document.getElementById("rname").value,
+		document.getElementById("email").value,
+		document.getElementById("roles").value
+	);
+	// Printing out the signup data
+	console.log(signupData);
+};
 
 // Determining if the script is running in the browser
 if (typeof window !== "undefined") {
@@ -189,4 +199,4 @@ if (typeof window !== "undefined") {
 }
 
 // Allowing the functions to be accessed by a node module (Jest)
-module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, formFieldHasInput, init };
+module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init };
