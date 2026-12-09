@@ -20,7 +20,7 @@
         <a href="../template.html">Home</a>
         <a href="../Donation Tracker Component/index.html">Donation Tracker</a>
         <a href="../Volunteer Hours Tracker Component/">Volunteer Hours Tracker</a>
-        <a href="event_signup.html">Event Signup</a>
+        <a href="../Event Signup Component/event_signup.html">Event Signup</a>
     </nav>
 
     <main>
@@ -34,19 +34,19 @@
                 <div class="form-field">
                     <label for="ename">Event Name:</label>
                     <input type="text" id="ename" name="ename">
-                    <div class="error" id="ename-error">* Please enter the event name.</div>
+                    <div class="error" id="ename-error" aria-live="polite">* Please enter the event name.</div>
                 </div>
 
                 <div class="form-field">
                     <label for="rname">Company Representative's Name:</label>
                     <input type="text" id="rname" name="rname">
-                    <div class="error" id="rname-error">* Please enter the company representative's name.</div>
+                    <div class="error" id="rname-error" aria-live="polite">* Please enter the company representative's name.</div>
                 </div>
 
                 <div class="form-field">
                     <label for="email">Representative's Email:</label>
                     <input type="email" id="email" name="email">
-                    <div class="error" id="email-error">* Please enter a valid email with an "@" symbol and ".".</div>
+                    <div class="error" id="email-error" aria-live="polite">* Please enter a valid email with an "@" symbol and ".".</div>
                 </div>
 
                 <div class="form-field">
@@ -58,7 +58,7 @@
                         <option value="organizer">Organizer</option>
                         <option value="volunteer">Volunteer</option>
                     </select>
-                    <div class="error" id="roles-error">* Please choose a role.</div>
+                    <div class="error" id="roles-error" aria-live="polite">* Please choose a role.</div>
                 </div>
             </fieldset>
 
