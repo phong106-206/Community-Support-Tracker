@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/phong106-206/Community-Support-Tracker#readme",
   "devDependencies": {
+    "jest": "^30.4.2",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jsdom": "^31.0.1"
