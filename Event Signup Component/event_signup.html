@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Signup - Community Support Tracker</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="bundle.js"></script>
+</head>
+<body>
+    <header>
+        <!-- <img src="images/logo_topleft.png" alt="Yarrow-Mullein Bank Logo"> -->
+        <div class="title">
+            <h1>Yarrow-Mullein Bank</h1>
+            <p>Community Support Tracker</p>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../template.html">Home</a>
+        <a href="../Donation Tracker Component/index.html">Donation Tracker</a>
+        <a href="../Volunteer Hours Tracker Component/">Volunteer Hours Tracker</a>
+        <a href="event_signup.html">Event Signup</a>
+    </nav>
+
+    <main>
+        <h2>Welcome to the Event Signup Application Form</h2>
+        <p>Fill in the form below to register for a community event.</p>
+
+        <form id="signup-application-form" novalidate>
+            <fieldset>
+                <legend>Event Signup Information</legend>
+
+                <div class="form-field">
+                    <label for="ename">Event Name:</label>
+                    <input type="text" id="ename" name="ename">
+                    <div class="error" id="ename-error">* Please enter the event name.</div>
+                </div>
+
+                <div class="form-field">
+                    <label for="rname">Company Representative's Name:</label>
+                    <input type="text" id="rname" name="rname">
+                    <div class="error" id="rname-error">* Please enter the company representative's name.</div>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Representative's Email:</label>
+                    <input type="email" id="email" name="email">
+                    <div class="error" id="email-error">* Please enter a valid email with an "@" symbol and ".".</div>
+                </div>
+
+                <div class="form-field">
+                    <label for="roles">Desired Role:</label>
+                    <select name="roles" id="roles">
+                        <option value="" disabled selected hidden>Select a role</option>
+                        <option value="sponsor">Sponsor</option>
+                        <option value="participant">Participant</option>
+                        <option value="organizer">Organizer</option>
+                        <option value="volunteer">Volunteer</option>
+                    </select>
+                    <div class="error" id="roles-error">* Please choose a role.</div>
+                </div>
+            </fieldset>
+
+            <button type="submit">Register</button>
+            <button type="reset">Clear</button>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Yarrow-Mullein Bank | Community Support Tracker</p>
+    </footer>
+</body>
+</html>
