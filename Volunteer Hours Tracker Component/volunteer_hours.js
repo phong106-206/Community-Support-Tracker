@@ -29,6 +29,9 @@ const validate = (e) => {
         document.getElementById("experience-rating").value
     );
 
+    // Add the new record to the array
+    volunteerLogs.push(temporaryVolunteerLog);
+
     // Clear the form
     document.getElementById("volunteer-form").reset();
 
