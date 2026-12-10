@@ -190,6 +190,17 @@ const loadVolunteerLogs = () => {
     }
 }
 
+// Calculate total hours
+const calculateVolunteerTotal = () => {
+    let total = 0;
+
+    for (const log of volunteerLogs) {
+        total = total + log.hours;
+    }
+
+    return total;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // STAGE ONE: Set up form validation
