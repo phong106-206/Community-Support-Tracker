@@ -201,6 +201,22 @@ const calculateVolunteerTotal = () => {
     return total;
 }
 
+// Delete volunteer record
+const deleteVolunteerLog = (LogId) => {
+    let updatedLogs = [];
+
+    for (const log of volunteerLogs) {
+
+        if (log.id != LogId) {
+            updatedLogs.push(log);
+        }
+    }
+
+    volunteerLogs = updatedLogs;
+
+    saveVolunteerLogs();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // STAGE ONE: Set up form validation
