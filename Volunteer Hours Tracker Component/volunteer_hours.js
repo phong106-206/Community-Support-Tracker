@@ -206,19 +206,23 @@ const calculateVolunteerTotal = () => {
 
 // Delete volunteer record
 const deleteVolunteerLog = (LogId) => {
-    let updatedLogs = [];
+    let confirmDelete = confirm("Are you sure you want to delete this volunteer record?");
+    
+    if (confirmDelete) {
+        let updatedLogs = [];
 
-    for (const log of volunteerLogs) {
+        for (const log of volunteerLogs) {
 
-        if (log.id != LogId) {
-            updatedLogs.push(log);
+            if (log.id != LogId) {
+                updatedLogs.push(log);
+            }
         }
+
+        volunteerLogs = updatedLogs;
+
+        saveVolunteerLogs();
+        displayVolunteerLogs();
     }
-
-    volunteerLogs = updatedLogs;
-
-    saveVolunteerLogs();
-    displayVolunteerLogs();
 }
 
 // Display volunteer records
