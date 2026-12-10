@@ -179,6 +179,17 @@ const saveVolunteerLogs = () => {
     localStorage.setItem("volunteerLogs", JSON.stringify(volunteerLogs));
 }
 
+// Load data from localStorage
+const loadVolunteerLogs = () => {
+    let saveLogs = localStorage.getItem("volunteerLogs");
+
+    if (saveLogs != null) {
+        volunteerLogs = JSON.parse(saveLogs);
+    } else {
+        volunteerLogs = [];
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // STAGE ONE: Set up form validation
