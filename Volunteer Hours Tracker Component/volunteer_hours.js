@@ -35,6 +35,9 @@ const validate = (e) => {
     // Save records to localStorage
     saveVolunteerLogs();
 
+    // Update the volunteer records table and total table
+    displayVolunteerLogs();
+
     // Clear the form
     document.getElementById("volunteer-form").reset();
 
@@ -215,6 +218,64 @@ const deleteVolunteerLog = (LogId) => {
     volunteerLogs = updatedLogs;
 
     saveVolunteerLogs();
+    displayVolunteerLogs();
+}
+
+// Display volunteer records
+const displayVolunteerLogs = () => {
+    let tableBody = document.getElementById("volunteer-table-body");
+
+    tableBody.innerHTML = "";
+
+    // Check whether records exist
+    if (volunteerLogs.length == 0) {
+        document.getElementById("volunteer-empty").style.display = "block";
+    } else {
+        document.getElementById("volunteer-empty").style.display = "none";
+
+        // Display each volunteer record 
+        for (const log of volunteerLogs) {
+            let row = document.createElement("tr");
+
+            // Charity name
+            let charityTd = document.createElement("td");
+            charityTd.textContent = log.charityName;
+            row.appendChild(charityTd);
+
+            // Hours volunteered
+            let hoursTd = document.createElement("td");
+            hoursTd.textContent = log.hours;
+            row.appendChild(hoursTd);
+
+            // Date 
+            let dateTd = document.createElement("td");
+            dateTd.textContent = log.date;
+            row.appendChild(dateTd);
+
+            // Experience rating
+            let ratingTd = document.createElement("td");
+            ratingTd.textContent = log.rating + " Star(s)";
+            row.appendChild(ratingTd);
+
+            // Delete button
+            let actionTd = document.createElement("td");
+            let deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+            deleteButton.className = "delete-button";
+            deleteButton.addEventListener("click", () => {
+                deleteVolunteerLog(log.id);
+            });
+            actionTd.appendChild(deleteButton);
+            row.appendChild(actionTd);
+
+            // Add volunteer record to table
+            tableBody.appendChild(row);
+        }
+    }
+
+    // Update total volunteer hours
+    document.getElementById("volunteer-total").textContent = calculateVolunteerTotal();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
