@@ -32,6 +32,9 @@ const validate = (e) => {
     // Add the new record to the array
     volunteerLogs.push(temporaryVolunteerLog);
 
+    // Save records to localStorage
+    saveVolunteerLogs();
+
     // Clear the form
     document.getElementById("volunteer-form").reset();
 
@@ -169,6 +172,11 @@ const hideAllErrors = () => {
         field.style.display = "none";
         field.textContent = "";
     }
+}
+
+// Save data to localStorage
+const saveVolunteerLogs = () => {
+    localStorage.setItem("volunteerLogs", JSON.stringify(volunteerLogs));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
