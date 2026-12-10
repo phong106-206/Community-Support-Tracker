@@ -278,10 +278,19 @@ const displayVolunteerLogs = () => {
     document.getElementById("volunteer-total").textContent = calculateVolunteerTotal();
 }
 
+// Load saved records
+const loadSavedVolunteerLogs = () => {
+    loadVolunteerLogs();
+    displayVolunteerLogs();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // STAGE ONE: Set up form validation
     load();
+
+    // STAGE TWO: load saved volunteer records
+    loadSavedVolunteerLogs();
 })
 
 if (typeof module !== "undefined") {
