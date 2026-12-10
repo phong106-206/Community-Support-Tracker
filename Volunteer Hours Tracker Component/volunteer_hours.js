@@ -1,6 +1,9 @@
 // Temporary data object
 let temporaryVolunteerLog = {};
 
+// Volunteer records array
+let volunteerLogs = [];
+
 // Load function
 const load = () => {
     hideAllErrors();
