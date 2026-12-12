@@ -4,23 +4,21 @@
     Christopher Kuharski
 */
 
-// Create Temp Object
 
-let temporaryObjectLog = {}
 
 // Setup for event listeners
 
 const load = () => {
     hide_all_errors();
-    // if (localStorage.getItem("data_mark")) {
-    //     document.getElementById("result_list").innerHTML = localStorage.getItem("data_mark")
-    //     document.getElementById("clear_button").style.display = "block"
-    // }
+
+    if (localStorage.getItem("data_mark")) {
+        document.getElementById("donation_line_input").innerHTML = localStorage.getItem("data_mark")
+    }
 
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
 
-    // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
-    // document.getElementById("delete_row").addEventListener("click", delete_button)
+    // document.getElementById("donation_line_input").addEventListener("submit", validate)
+    
 }
 
 // Reset all errors messages on the page.
@@ -115,9 +113,10 @@ const form_has_errors = () => {
 }
 
 
-    // Regular Expression for validating Donation Date (YYYY-MM-DD)
+    // Regular Expression for validating Donation Amount
+    // No $ or , required.
 
-    let regex_amount = /^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$/;
+    let regex_amount = /^\$?\d+\.\d{2}$/;
 
     // Donation Amount
 
@@ -134,6 +133,9 @@ const form_has_errors = () => {
         }
         errorFlag = true;
     }
+
+
+    // Regular Expression for validating Donation Date (YYYY-MM-DD)
 
     let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
 
@@ -196,7 +198,7 @@ const checkData = (e) => {
 // Saves the table into loca storage.
 
 const saveListData = () => {
-    const list = document.getElementById("result_list")
+    const list = document.getElementById("donation_line_input")
     localStorage.setItem("data_mark", list.innerHTML)
 }
 
@@ -237,7 +239,7 @@ const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
         // Add the data to the elements.
 
         newCharityNameTd.textContent = charityName
-        newCharityCurrencyAmountTd.textContent = charityCurrencyAmount
+        newCharityCurrencyAmountTd.textContent = "$" + charityCurrencyAmount.trim()
         newCharityDonationDateTd.textContent = charityDonationDate
 
         newCharityCommentMessageTd.textContent = charityCommentMessage
@@ -255,7 +257,7 @@ const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
         tbody.appendChild(newTr)
 
         document.getElementById("bank_donation_tracker_forms").reset()
-        // saveListData()
+        saveListData()
 
     }
 
@@ -276,6 +278,10 @@ if (typeof window !== "undefined") {
     };
 }
 
+
+// Create Temp Object
+
+// let temporaryObjectLog = {}
 // temporaryObjectLog = processDonation(
     //     document.getElementById("charity_name").value,
     //     document.getElementById("charity_currency_amount").value,
