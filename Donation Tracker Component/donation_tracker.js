@@ -178,6 +178,93 @@ const getTemporaryObject = () => {
 
 
 
+// Storage Section
+// Store in local storage
+
+const checkData = (e) => {
+
+    let charity_name_record = document.getElementById("charity_name").value
+    let charity_currency_amount_record = document.getElementById("charity_currency_amount").value
+    let charity_donation_date_record = document.getElementById("charity_donation_date").value
+    
+    let charity_comment_message_record = document.getElementById("charity_comment_message").value
+
+    // Collect
+
+
+
+    displayData(
+        charity_name_record,
+        charity_currency_amount_record,
+        charity_donation_date_record,
+
+        charity_comment_message_record
+    )
+
+}
+
+// Saves the table into loca storage.
+
+const saveListData = () => {
+    const list = document.getElementById("result_list")
+    localStorage.setItem("data_mark", list.innerHTML)
+}
+
+
+
+
+// Builds row using DOM methods
+
+const displayData = (charityName, charityCurrencyAmount, charity_donation_date_record,
+    charityCommentMessage) => {
+
+        let tbody = document.getElementById
+
+        // Create table element using DOM.
+
+        let newTr = document.createElement("tr")
+
+        let newCharityNameTd = document.createElement("td")
+        let newCharityCurrencyAmountTd = document.createElement("td")
+        let newCharityDonationDateTd = document.createElement("td")
+
+        let newCharityCommentMessageTd = document.createElement("td")
+
+
+
+        // Add the data to the elements.
+
+        newCharityNameTd
+        newCharityCurrencyAmountTd
+        newCharityDonationDateTd
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 document.addEventListener("DOMContentLoaded", load);
 
 if (typeof window !== "undefined") {
