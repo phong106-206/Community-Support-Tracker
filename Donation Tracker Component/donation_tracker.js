@@ -8,10 +8,7 @@
 
 let temporaryObjectLog = {}
 
-
-
 // Setup for event listeners
-
 
 const load = () => {
     hide_all_errors();
@@ -21,19 +18,10 @@ const load = () => {
     // }
 
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
+
     // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
     // document.getElementById("delete_row").addEventListener("click", delete_button)
 }
-
-
-// Clear row of data
-
-// const delete_button = () => {
-//     document.getElementById("button").innerHTML = ""
-//     localStorage.removeItem("data_mark")
-//     document.getElementById("delete_row").style.display = "none"
-// }
-
 
 // Reset all errors messages on the page.
 
@@ -68,14 +56,7 @@ const validate = (e) => {
         return false;
     }
     
-    // temporaryObjectLog = processDonation(
-    //     document.getElementById("charity_name").value,
-    //     document.getElementById("charity_currency_amount").value,
-    //     document.getElementById("charity_donation_date").value,
-    //     document.getElementById("charity_comment_message").value,
-    // )
 
-    // document.getElementById("bank_donation_tracker_forms").reset()
 
     checkData()
 
@@ -207,6 +188,7 @@ const checkData = (e) => {
         document.getElementById("charity_currency_amount").value,
         document.getElementById("charity_donation_date").value,
         document.getElementById("charity_comment_message").value,
+
     )
 
 }
@@ -238,6 +220,18 @@ const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
 
         let newCharityCommentMessageTd = document.createElement("td")
 
+        let newActionTd = document.createElement("td")
+
+        let deleteBtn = document.createElement("button")
+        deleteBtn.type = "button"
+        deleteBtn.type = "delete_button"
+        deleteBtn.textContent = "Delete"
+
+        deleteBtn.addEventListener("click", () => {
+            if (confirm("Are you sure you want to remove this donation?")) {
+                newTr.remove()
+            }
+        })
 
 
         // Add the data to the elements.
@@ -248,15 +242,19 @@ const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
 
         newCharityCommentMessageTd.textContent = charityCommentMessage
 
+        newActionTd.appendChild(deleteBtn)
+
         newTr.appendChild(newCharityNameTd)
         newTr.appendChild(newCharityCurrencyAmountTd)
         newTr.appendChild(newCharityDonationDateTd)
 
         newTr.appendChild(newCharityCommentMessageTd)
 
+        newTr.appendChild(newActionTd)
+
         tbody.appendChild(newTr)
 
-        // document.getElementById("clear_button").style.display = "block"
+        document.getElementById("bank_donation_tracker_forms").reset()
         // saveListData()
 
     }
@@ -277,3 +275,12 @@ if (typeof window !== "undefined") {
         processDonation
     };
 }
+
+// temporaryObjectLog = processDonation(
+    //     document.getElementById("charity_name").value,
+    //     document.getElementById("charity_currency_amount").value,
+    //     document.getElementById("charity_donation_date").value,
+    //     document.getElementById("charity_comment_message").value,
+    // )
+
+    // document.getElementById("bank_donation_tracker_forms").reset()

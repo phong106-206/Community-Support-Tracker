@@ -42,7 +42,7 @@
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_currency_amount" class="donation_tracker">Donation Amount:</label>
-                        <input type="number" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. 100.00">
+                        <input type="number" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. 100">
                         <span class="donation_charity_amount_error error" id="charity_amount_error" aria-live="polite">
                             *Please enter the amount you donated.
                         </span>
@@ -76,19 +76,12 @@
                         <th>Donation Amount</th>
                         <th>Date of Donation</th>
                         <th>Donation Comment/Message</th>
-                        <td id="delete_row"></td>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody id="donation_line_input"> </tbody>
-
-
-                <button type="button" class="delete_button">Delete</button>
             </table>
-
-            <!-- <fieldset id ="table_actions">
-                <button type="delete_button">Delete</button>
-            </fieldset> -->
-        
+        </div>
     </main>
 
     <footer class="site-footer">
