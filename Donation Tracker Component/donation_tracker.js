@@ -15,6 +15,10 @@ let temporaryObjectLog = {}
 
 const load = () => {
     hide_all_errors();
+    // if (localStorage.getItem("data_mark")) {
+    //     document.getElementById("result_list").innerHTML = localStorage.getItem("data_mark")
+    //     document.getElementById("clear_button").style.display = "block"
+    // }
 
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
     // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
@@ -53,7 +57,7 @@ const formFieldHasInput = (fieldElement) => {
 // Form Error Validation
 
 const validate = (e) => {
-    // e.preventDefault();
+    e.preventDefault();
 
     hide_all_errors();
 
@@ -64,14 +68,18 @@ const validate = (e) => {
         return false;
     }
     
-    temporaryObjectLog = processDonation(
-        document.getElementById("charity_name").value,
-        document.getElementById("charity_currency_amount").value,
-        document.getElementById("charity_donation_date").value,
-        document.getElementById("charity_comment_message").value,
-    )
+    // temporaryObjectLog = processDonation(
+    //     document.getElementById("charity_name").value,
+    //     document.getElementById("charity_currency_amount").value,
+    //     document.getElementById("charity_donation_date").value,
+    //     document.getElementById("charity_comment_message").value,
+    // )
 
-    document.getElementById("bank_donation_tracker_forms").reset()
+    // document.getElementById("bank_donation_tracker_forms").reset()
+
+    checkData()
+
+
     return true;
 }
 
@@ -194,11 +202,11 @@ const checkData = (e) => {
 
 
     displayData(
-        charity_name_record,
-        charity_currency_amount_record,
-        charity_donation_date_record,
-
-        charity_comment_message_record
+        
+        document.getElementById("charity_name").value,
+        document.getElementById("charity_currency_amount").value,
+        document.getElementById("charity_donation_date").value,
+        document.getElementById("charity_comment_message").value,
     )
 
 }
@@ -215,10 +223,10 @@ const saveListData = () => {
 
 // Builds row using DOM methods
 
-const displayData = (charityName, charityCurrencyAmount, charity_donation_date_record,
+const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
     charityCommentMessage) => {
 
-        let tbody = document.getElementById
+        let tbody = document.getElementById("donation_line_input")
 
         // Create table element using DOM.
 
@@ -234,38 +242,31 @@ const displayData = (charityName, charityCurrencyAmount, charity_donation_date_r
 
         // Add the data to the elements.
 
-        newCharityNameTd
-        newCharityCurrencyAmountTd
-        newCharityDonationDateTd
+        newCharityNameTd.textContent = charityName
+        newCharityCurrencyAmountTd.textContent = charityCurrencyAmount
+        newCharityDonationDateTd.textContent = charityDonationDate
 
+        newCharityCommentMessageTd.textContent = charityCommentMessage
+
+        newTr.appendChild(newCharityNameTd)
+        newTr.appendChild(newCharityCurrencyAmountTd)
+        newTr.appendChild(newCharityDonationDateTd)
+
+        newTr.appendChild(newCharityCommentMessageTd)
+
+        tbody.appendChild(newTr)
+
+        // document.getElementById("clear_button").style.display = "block"
+        // saveListData()
 
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 document.addEventListener("DOMContentLoaded", load);
+
+
+
+
+
 
 if (typeof window !== "undefined") {
     module.exports = {
