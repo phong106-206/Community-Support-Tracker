@@ -4,21 +4,15 @@
     Christopher Kuharski
 */
 
-
+let donations = []
 
 // Setup for event listeners
 
 const load = () => {
     hide_all_errors();
 
-    if (localStorage.getItem("data_mark")) {
-        document.getElementById("donation_line_input").innerHTML = localStorage.getItem("data_mark")
-    }
-
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
 
-    // document.getElementById("donation_line_input").addEventListener("submit", validate)
-    
 }
 
 // Reset all errors messages on the page.
@@ -39,7 +33,6 @@ const formFieldHasInput = (fieldElement) => {
 
 };
 
-
 // Form Error Validation
 
 const validate = (e) => {
@@ -54,8 +47,6 @@ const validate = (e) => {
         return false;
     }
     
-
-
     checkData()
 
 
@@ -72,23 +63,6 @@ const processDonation = (charityname, amount, date, comment) => {
     }
     return donationLog
 }
-
-// Delete line validation
-
-// const resetLine = (e) => {
-//     if (confirm("Are you sure you want to remove this donation?")) {
-//         hide_all_errors();
-//         document.getElementById("charity_name").focus();
-//         return true;
-//     }
-
-    // Prevent form from resetting
-//     e.preventDefault();
-
-//     return false;
-
-// }
-
 
 const form_has_errors = () => {
     let errorFlag = false
@@ -112,11 +86,10 @@ const form_has_errors = () => {
     }
 }
 
-
     // Regular Expression for validating Donation Amount
     // No $ or , required.
 
-    let regex_amount = /^\$?\d+\.\d{2}$/;
+    let regex_amount = /^\d+\.\d{2}$/
 
     // Donation Amount
 
@@ -133,7 +106,6 @@ const form_has_errors = () => {
         }
         errorFlag = true;
     }
-
 
     // Regular Expression for validating Donation Date (YYYY-MM-DD)
 
@@ -152,22 +124,13 @@ const form_has_errors = () => {
         if(!errorFlag) {
             donation_date.focus()
             donation_date.select()
-
         }
         errorFlag = true;
     }
 
-
     return errorFlag;
 
-
 }
-
-const getTemporaryObject = () => {
-    return temporaryObjectLog;
-}
-
-
 
 // Storage Section
 // Store in local storage
@@ -177,38 +140,40 @@ const checkData = (e) => {
     let charity_name_record = document.getElementById("charity_name").value
     let charity_currency_amount_record = document.getElementById("charity_currency_amount").value
     let charity_donation_date_record = document.getElementById("charity_donation_date").value
-    
     let charity_comment_message_record = document.getElementById("charity_comment_message").value
 
     // Collect
 
-
-
-    displayData(
+    let newDonation = processDonation(
         
-        document.getElementById("charity_name").value,
-        document.getElementById("charity_currency_amount").value,
-        document.getElementById("charity_donation_date").value,
-        document.getElementById("charity_comment_message").value,
+        charity_name_record,
+        charity_currency_amount_record,
+        charity_donation_date_record,
+        charity_comment_message_record
 
     )
+    donations.push(newDonation)
+    displayData(newDonation)
+
+    document.getElementById("charity_total_amount_donated").textContent = calculate()
 
 }
 
-// Saves the table into loca storage.
+const calculate = () => {
+    let total = 0;
 
-const saveListData = () => {
-    const list = document.getElementById("donation_line_input")
-    localStorage.setItem("data_mark", list.innerHTML)
+    for (const item of donations) {
+        total = total +  Number(item.amount)
+    }
+
+    return "$" + total.toFixed(2)
 }
-
-
 
 
 // Builds row using DOM methods
 
-const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
-    charityCommentMessage) => {
+
+const displayData = (donation) => {
 
         let tbody = document.getElementById("donation_line_input")
 
@@ -219,74 +184,52 @@ const displayData = (charityName, charityCurrencyAmount, charityDonationDate,
         let newCharityNameTd = document.createElement("td")
         let newCharityCurrencyAmountTd = document.createElement("td")
         let newCharityDonationDateTd = document.createElement("td")
-
         let newCharityCommentMessageTd = document.createElement("td")
-
         let newActionTd = document.createElement("td")
-
         let deleteBtn = document.createElement("button")
+
         deleteBtn.type = "button"
-        deleteBtn.type = "delete_button"
         deleteBtn.textContent = "Delete"
 
         deleteBtn.addEventListener("click", () => {
             if (confirm("Are you sure you want to remove this donation?")) {
                 newTr.remove()
+                donation.amount = 0
+
+                document.getElementById("charity_total_amount_donated").textContent = calculate()
+
             }
         })
 
 
         // Add the data to the elements.
 
-        newCharityNameTd.textContent = charityName
-        newCharityCurrencyAmountTd.textContent = "$" + charityCurrencyAmount.trim()
-        newCharityDonationDateTd.textContent = charityDonationDate
-
-        newCharityCommentMessageTd.textContent = charityCommentMessage
+        newCharityNameTd.textContent = donation.charityname
+        newCharityCurrencyAmountTd.textContent = "$" + donation.amount
+        newCharityDonationDateTd.textContent = donation.date
+        newCharityCommentMessageTd.textContent = donation.comment
 
         newActionTd.appendChild(deleteBtn)
 
         newTr.appendChild(newCharityNameTd)
         newTr.appendChild(newCharityCurrencyAmountTd)
         newTr.appendChild(newCharityDonationDateTd)
-
         newTr.appendChild(newCharityCommentMessageTd)
-
         newTr.appendChild(newActionTd)
-
         tbody.appendChild(newTr)
 
         document.getElementById("bank_donation_tracker_forms").reset()
-        saveListData()
-
+        
     }
 
 document.addEventListener("DOMContentLoaded", load);
 
-
-
-
-
-
 if (typeof window !== "undefined") {
     module.exports = {
         load,
-        getTemporaryObject,
         form_has_errors,
         validate,
         processDonation
     };
 }
 
-
-// Create Temp Object
-
-// let temporaryObjectLog = {}
-// temporaryObjectLog = processDonation(
-    //     document.getElementById("charity_name").value,
-    //     document.getElementById("charity_currency_amount").value,
-    //     document.getElementById("charity_donation_date").value,
-    //     document.getElementById("charity_comment_message").value,
-    // )
-
-    // document.getElementById("bank_donation_tracker_forms").reset()
