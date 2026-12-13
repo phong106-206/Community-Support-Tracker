@@ -4,6 +4,11 @@
     Christopher Kuharski
 */
 
+
+// Create Temp Object
+
+let temporaryObjectLog = {}
+
 let donations = []
 
 // Setup for event listeners
@@ -33,10 +38,11 @@ const formFieldHasInput = (fieldElement) => {
 
 };
 
+
 // Form Error Validation
 
 const validate = (e) => {
-    e.preventDefault();
+    // e.preventDefault();
 
     hide_all_errors();
 
@@ -47,10 +53,19 @@ const validate = (e) => {
         return false;
     }
     
+        temporaryObjectLog = processDonation(
+        document.getElementById("charity_name").value,
+        document.getElementById("charity_currency_amount").value,
+        document.getElementById("charity_donation_date").value,
+        document.getElementById("charity_comment_message").value,
+    )
+
     checkData()
-
-
+    document.getElementById("bank_donation_tracker_forms").reset()
     return true;
+
+
+
 }
 
 const processDonation = (charityname, amount, date, comment) => {
@@ -222,14 +237,34 @@ const displayData = (donation) => {
         
     }
 
+const getTemporaryObject = () => {
+    return temporaryObjectLog;
+}
+
 document.addEventListener("DOMContentLoaded", load);
 
 if (typeof window !== "undefined") {
     module.exports = {
-        load,
+        
+        // Test that data persisted in localStorage is correctly retrieved and displayed in the donation table.
+        load, // 2b
+        getTemporaryObject,
         form_has_errors,
         validate,
-        processDonation
+        processDonation,
+
+        // Test that donation table updates correctly after data is added to localstorage
+        displayData, // 1b
+
+        // Test function for calculating the total donation amount.
+        calculate, // 3b
+
+        // Test that deleting a record updates the localStorage and table correctly.
+        // Test that the total donation amount updates when a record is delected.
+        displayData // 4b, 5b
+        
+    
+
     };
 }
 

@@ -6,7 +6,9 @@
  */
 
 // Imports method from the script we are testing
-const { getTemporaryObject, form_has_errors, validate, processDonation } = require("./donation_tracker");
+const { getTemporaryObject, form_has_errors, validate, processDonation,
+    load, calculate, displayData, 
+ } = require("./donation_tracker");
 
 const fs = require("fs");
 const path = require("path");
@@ -21,7 +23,7 @@ beforeEach(() => {
 });
 
 
-
+// Part 1 Testing
 
 // Test 1: validate
 describe("validate", () => {
@@ -182,3 +184,45 @@ test("return correct oject information", () => {
         expect(result.amount).toEqual("100.00")
     });
 });
+
+// Part 2 Testing 
+
+
+// Test that donation table updates correctly after data is added to localstorage
+// displayData testing
+
+describe("Donation Table updates correctly after data is added to localStorage", () => {
+test("populates table rows from localStorage on load", () => {
+
+    // Arange
+    document.getElementById("charity_name").value = "";
+    document.getElementById("charity_currency_amount").value = "-100.00";
+    document.getElementById("charity_donation_date").value = "12-04-2000";
+    document.getElementById("charity_comment_message").value = "CHICKEN MAN";
+
+    //Act
+    const result = displayData();
+
+    // Assert
+    expect(result).toEqual(false);
+
+    })
+//
+
+// Test that data persisted in localStorage is correctly retrieved and displayed in the donation table.
+// load testing
+
+
+
+// Test function for calculating the total donation amount.
+// calculate testing
+
+
+
+// Test that deleting a record updates the localStorage and table correctly.
+// displayData testing
+
+
+
+// Test that the total donation amount updates when a record is delected.
+// displayData testing

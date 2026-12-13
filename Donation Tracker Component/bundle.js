@@ -5,34 +5,21 @@
     Christopher Kuharski
 */
 
+
 // Create Temp Object
 
 let temporaryObjectLog = {}
 
-const getTemporaryObject = () => {
-    return temporaryObjectLog;
-}
+let donations = []
 
 // Setup for event listeners
-
 
 const load = () => {
     hide_all_errors();
 
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
-    // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
-    // document.getElementById("delete_row").addEventListener("click", delete_button)
+
 }
-
-
-// Clear row of data
-
-const delete_button = () => {
-    document.getElementById("button").innerHTML = ""
-    localStorage.removeItem("data_mark")
-    document.getElementById("delete_row").style.display = "none"
-}
-
 
 // Reset all errors messages on the page.
 
@@ -67,15 +54,19 @@ const validate = (e) => {
         return false;
     }
     
-    temporaryObjectLog = processDonation(
+        temporaryObjectLog = processDonation(
         document.getElementById("charity_name").value,
         document.getElementById("charity_currency_amount").value,
         document.getElementById("charity_donation_date").value,
         document.getElementById("charity_comment_message").value,
     )
 
+    checkData()
     document.getElementById("bank_donation_tracker_forms").reset()
     return true;
+
+
+
 }
 
 const processDonation = (charityname, amount, date, comment) => {
@@ -88,23 +79,6 @@ const processDonation = (charityname, amount, date, comment) => {
     }
     return donationLog
 }
-
-// Delete line validation
-
-const resetLine = (e) => {
-    if (confirm("Are you sure you want to remove this donation?")) {
-        hide_all_errors();
-        document.getElementById("charity_name").focus();
-        return true;
-    }
-
-    // Prevent form from resetting
-    e.preventDefault();
-
-    return false;
-
-}
-
 
 const form_has_errors = () => {
     let errorFlag = false
@@ -128,10 +102,10 @@ const form_has_errors = () => {
     }
 }
 
+    // Regular Expression for validating Donation Amount
+    // No $ or , required.
 
-    // Regular Expression for validating Donation Date (YYYY-MM-DD)
-
-    let regex_amount = /^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$/;
+    let regex_amount = /^\d+\.\d{2}$/
 
     // Donation Amount
 
@@ -149,6 +123,8 @@ const form_has_errors = () => {
         errorFlag = true;
     }
 
+    // Regular Expression for validating Donation Date (YYYY-MM-DD)
+
     let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
 
     // Donation Date
@@ -164,26 +140,134 @@ const form_has_errors = () => {
         if(!errorFlag) {
             donation_date.focus()
             donation_date.select()
-
         }
         errorFlag = true;
     }
 
-
     return errorFlag;
 
+}
 
+// Storage Section
+// Store in local storage
+
+const checkData = (e) => {
+
+    let charity_name_record = document.getElementById("charity_name").value
+    let charity_currency_amount_record = document.getElementById("charity_currency_amount").value
+    let charity_donation_date_record = document.getElementById("charity_donation_date").value
+    let charity_comment_message_record = document.getElementById("charity_comment_message").value
+
+    // Collect
+
+    let newDonation = processDonation(
+        
+        charity_name_record,
+        charity_currency_amount_record,
+        charity_donation_date_record,
+        charity_comment_message_record
+
+    )
+    donations.push(newDonation)
+    displayData(newDonation)
+
+    document.getElementById("charity_total_amount_donated").textContent = calculate()
+
+}
+
+const calculate = () => {
+    let total = 0;
+
+    for (const item of donations) {
+        total = total +  Number(item.amount)
+    }
+
+    return "$" + total.toFixed(2)
+}
+
+
+// Builds row using DOM methods
+
+
+const displayData = (donation) => {
+
+        let tbody = document.getElementById("donation_line_input")
+
+        // Create table element using DOM.
+
+        let newTr = document.createElement("tr")
+
+        let newCharityNameTd = document.createElement("td")
+        let newCharityCurrencyAmountTd = document.createElement("td")
+        let newCharityDonationDateTd = document.createElement("td")
+        let newCharityCommentMessageTd = document.createElement("td")
+        let newActionTd = document.createElement("td")
+        let deleteBtn = document.createElement("button")
+
+        deleteBtn.type = "button"
+        deleteBtn.textContent = "Delete"
+
+        deleteBtn.addEventListener("click", () => {
+            if (confirm("Are you sure you want to remove this donation?")) {
+                newTr.remove()
+                donation.amount = 0
+
+                document.getElementById("charity_total_amount_donated").textContent = calculate()
+
+            }
+        })
+
+
+        // Add the data to the elements.
+
+        newCharityNameTd.textContent = donation.charityname
+        newCharityCurrencyAmountTd.textContent = "$" + donation.amount
+        newCharityDonationDateTd.textContent = donation.date
+        newCharityCommentMessageTd.textContent = donation.comment
+
+        newActionTd.appendChild(deleteBtn)
+
+        newTr.appendChild(newCharityNameTd)
+        newTr.appendChild(newCharityCurrencyAmountTd)
+        newTr.appendChild(newCharityDonationDateTd)
+        newTr.appendChild(newCharityCommentMessageTd)
+        newTr.appendChild(newActionTd)
+        tbody.appendChild(newTr)
+
+        document.getElementById("bank_donation_tracker_forms").reset()
+        
+    }
+
+const getTemporaryObject = () => {
+    return temporaryObjectLog;
 }
 
 document.addEventListener("DOMContentLoaded", load);
 
 if (typeof window !== "undefined") {
     module.exports = {
-        load,
+        
+        // Test that data persisted in localStorage is correctly retrieved and displayed in the donation table.
+        load, // 2b
         getTemporaryObject,
         form_has_errors,
         validate,
-        processDonation
+        processDonation,
+
+        // Test that donation table updates correctly after data is added to localstorage
+        displayData, // 1b
+
+        // Test function for calculating the total donation amount.
+        calculate, // 3b
+
+        // Test that deleting a record updates the localStorage and table correctly.
+        // Test that the total donation amount updates when a record is delected.
+        displayData // 4b, 5b
+        
+    
+
     };
 }
+
+
 },{}]},{},[1]);
