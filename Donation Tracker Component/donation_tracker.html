@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/styles.css">
-    <script src="donation_tracker.js"></script>
+    <script src="donation_tracker.js" defer></script>
     <title>Community Support Tracker</title>
 </head>
 <body>
@@ -28,7 +28,7 @@
         <p>Use the navigation above to manage community donations, volunteer hours and event signups.</p>
 
 
-        <form method="post" id="bank_donation_tracker_forms" action="http://httpbin.org/post">
+        <form id="bank_donation_tracker_forms">
             <fieldset>
                 <legend> Charity Donation Tracker</legend>
 
@@ -42,7 +42,7 @@
 
                     <div class="donation_charity_information_forms">
                         <label for="charity_currency_amount" class="donation_tracker">Donation Amount:</label>
-                        <input type="number" step="0.01" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. 100.00">
+                        <input type="text" step="0.01" id="charity_currency_amount" name="charity_currency_amount" placeholder="e.g. 100.00">
                         <span class="donation_charity_amount_error error" id="charity_amount_error" aria-live="polite">
                             *Please enter the amount you would like to donate. "123.45"
                         </span>
@@ -82,7 +82,7 @@
                 <tbody id="donation_line_input"> </tbody>
                 <tfoot>
                     <tr>
-                        <td>Total Donated</td>
+                        <td colspan="4">Total Donated</td>
                         <td id="charity_total_amount_donated">$0.00</td>
                     </tr>
                 </tfoot>

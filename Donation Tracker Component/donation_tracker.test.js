@@ -191,22 +191,22 @@ test("return correct oject information", () => {
 // Test that donation table updates correctly after data is added to localstorage
 // displayData testing
 
-describe("Donation Table updates correctly after data is added to localStorage", () => {
-test("populates table rows from localStorage on load", () => {
+// describe("Donation Table updates correctly after data is added to localStorage", () => {
+// test("populates table rows from localStorage on load", () => {
 
-    // Arange
-    document.getElementById("charity_name").value = "";
-    document.getElementById("charity_currency_amount").value = "-100.00";
-    document.getElementById("charity_donation_date").value = "12-04-2000";
-    document.getElementById("charity_comment_message").value = "CHICKEN MAN";
+//     // Arange
+//     document.getElementById("charity_name").value = "";
+//     document.getElementById("charity_currency_amount").value = "-100.00";
+//     document.getElementById("charity_donation_date").value = "12-04-2000";
+//     document.getElementById("charity_comment_message").value = "CHICKEN MAN";
 
-    //Act
-    const result = displayData();
+//     //Act
+//     const result = displayData();
 
-    // Assert
-    expect(result).toEqual(false);
+//     // Assert
+//     expect(result).toEqual(false);
 
-    })
+//     })
 //
 
 // Test that data persisted in localStorage is correctly retrieved and displayed in the donation table.

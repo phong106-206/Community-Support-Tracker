@@ -17,6 +17,15 @@ let donations = []
 const load = () => {
     hide_all_errors();
 
+    if (localStorage.getItem("donations")) {
+        donations = JSON.parse(localStorage.getItem("donations"));
+        for (const donation of donations) {
+            displayData(donation)
+        }
+        
+        document.getElementById("charity_total_amount_donated").textContent = calculate();
+    
+    }
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
 
 }
@@ -43,7 +52,9 @@ const formFieldHasInput = (fieldElement) => {
 // Form Error Validation
 
 const validate = (e) => {
+    if (e) {
     e.preventDefault();
+    }
 
     hide_all_errors();
 
@@ -64,8 +75,6 @@ const validate = (e) => {
     checkData()
     document.getElementById("bank_donation_tracker_forms").reset()
     return true;
-
-
 
 }
 
@@ -105,7 +114,7 @@ const form_has_errors = () => {
     // Regular Expression for validating Donation Amount
     // No $ or , required.
 
-    let regex_amount = /^\d+\.\d{2}$/
+    let regex_amount = /^\d+(\.\d{1,2})?$/
 
     // Donation Amount
 
@@ -123,7 +132,7 @@ const form_has_errors = () => {
         errorFlag = true;
     }
 
-    // Regular Expression for validating Donation Date (YYYY-MM-DD)
+    // Regular Expression for validating Donation Date (DD-MM-YYYY)
 
     let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
 
@@ -153,26 +162,11 @@ const form_has_errors = () => {
 
 const checkData = (e) => {
 
-    let charity_name_record = document.getElementById("charity_name").value
-    let charity_currency_amount_record = document.getElementById("charity_currency_amount").value
-    let charity_donation_date_record = document.getElementById("charity_donation_date").value
-    let charity_comment_message_record = document.getElementById("charity_comment_message").value
+    donations.push(temporaryObjectLog);
+    displayData(temporaryObjectLog);
 
-    // Collect
-
-    let newDonation = processDonation(
-        
-        charity_name_record,
-        charity_currency_amount_record,
-        charity_donation_date_record,
-        charity_comment_message_record
-
-    )
-    donations.push(newDonation)
-    displayData(newDonation)
-
-    document.getElementById("charity_total_amount_donated").textContent = calculate()
-
+    document.getElementById("charity_total_amount_donated").textContent = calculate();
+    localStorage.setItem("donations", JSON.stringify(donations));
 }
 
 const calculate = () => {
@@ -209,11 +203,18 @@ const displayData = (donation) => {
 
         deleteBtn.addEventListener("click", () => {
             if (confirm("Are you sure you want to remove this donation?")) {
+                let updatedDonations = [];
+                
+                for (let i = 0; i < donations.length; i++) {
+                    if (donations[i] === donation) {
+                        updatedDonations.push(donations[i])
+                    }
+                }
+                donations = updatedDonations
                 newTr.remove()
-                donation.amount = 0
 
-                document.getElementById("charity_total_amount_donated").textContent = calculate()
-
+                document.getElementById("charity_total_amount_donated").textContent = calculate();
+                localStorage.setItem("donations", JSON.stringify(donations));
             }
         })
 
@@ -234,7 +235,8 @@ const displayData = (donation) => {
         newTr.appendChild(newActionTd)
         tbody.appendChild(newTr)
 
-        document.getElementById("bank_donation_tracker_forms").reset()
+        // localStorage.setItem("donations", tbody.innerHTML)
+        // document.getElementById("bank_donation_tracker_forms").reset()
         
     }
 
