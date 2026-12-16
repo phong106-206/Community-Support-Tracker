@@ -580,7 +580,7 @@ describe("summary and deletion", () => {
 		{eventName: "Cleanup", representativeName: "Luis Perez", email: "luis@rrc.ca", role: "organizer"}
 	];
 
-    // Clear localStorage so that data saved by earlier tests doesn't affect these
+    // Clearing the localStorage so that data saved by earlier tests doesn't affect these
 	beforeEach(() => {
 		localStorage.clear();
 	});
@@ -667,4 +667,28 @@ describe("saved data is displayed", () => {
 		expect(JSON.parse(localStorage.getItem("signups"))).toEqual([signup]);
 		expect(document.querySelector("#signup-list tr").textContent).toContain("Gala");
 	});
+});
+
+/*
+ * -- 1. The button delete eliminates information from the local storage, table and signups summary
+ */
+describe("delete button", () => {
+    // This was declared here to be used across the testing, so that I don't declare it many times.
+    beforeEach(() => {
+        localStorage.clear();
+    });
+
+    test("removes the signup when the button is clicked", () => {
+        // Arrange
+        const signup = {eventName: "Gala", representativeName: "Maria Diaz", email: "maria@rrc.ca", role: "volunteer"};
+        localStorage.setItem("signups", JSON.stringify([signup]));
+        init();
+
+        // Act
+        document.querySelector("#signup-list button").click();
+
+        // Assert
+        expect(JSON.parse(localStorage.getItem("signups"))).toEqual([]);
+        expect(document.querySelectorAll("#signup-list tr").length).toBe(0);
+    });
 });
