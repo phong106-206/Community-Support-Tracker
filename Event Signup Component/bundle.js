@@ -146,9 +146,36 @@ const formFieldHasInput = (fieldElement) => {
 	return true;
 }
 
+/*
+ * Gets the saved signups from local storage.
+ *
+ * return:  An array of signup objects. An empty array if nothing is saved
+ */
+const loadSignups = () => {
+	//	Starting with an empty list
+	let signups = [];
+
+	//	Converting the saved text into an array of objects
+	if (localStorage.getItem("signups")) {
+		signups = JSON.parse(localStorage.getItem("signups"));
+	}
+
+	return signups;
+};
 
 /*
- * Initializes the page. It hides the errors and connects the form events.
+ * Saves the array of signups into local storage.
+ *
+ * param: signups  The array of signup objects to save
+ * return:         It does not return a value
+ */
+const saveSignups = (signups) => {
+	localStorage.setItem("signups", JSON.stringify(signups));
+};
+
+/*
+ * Initializes the page. It hides the errors, loads the saved signups into
+ * the table and connects the form events.
  *
  * return:  It does not return a value
  */
@@ -156,11 +183,13 @@ const init = () => {
 	const form = document.getElementById("signup-application-form");
 
 	hideAllErrors();
-	
+
 	//	Load the saved signups into the table
-	if (localStorage.getItem("signupList")) {
-		document.getElementById("signup-list").innerHTML = localStorage.getItem("signupList")
+	const signups = loadSignups();
+	for (const signup of signups) {
+		displayData(signup);
 	}
+
 	form.addEventListener("submit", validate);
 	form.addEventListener("reset", resetForm);
 };
@@ -198,23 +227,32 @@ const displayData = (signup) => {
 	let newNameTd = document.createElement("td")
 	let newEmailTd = document.createElement("td")
 	let newRoleTd = document.createElement("td")
+	let newActionTd = document.createElement("td")
+
+	//	Building the delete button
+	let newDeleteButton = document.createElement("button")
 
 	//	Adding the data to the new elements
 	newEventTd.textContent = signup.eventName
 	newNameTd.textContent = signup.representativeName
 	newEmailTd.textContent = signup.email
 	newRoleTd.textContent = signup.role
+	newDeleteButton.textContent = "Delete"
+	newDeleteButton.type = "button"
+
+	//	Appending the button to its td
+	newActionTd.appendChild(newDeleteButton)
 
 	// Appending the table data to the table row
 	newTr.appendChild(newEventTd)
 	newTr.appendChild(newNameTd)
 	newTr.appendChild(newEmailTd)
 	newTr.appendChild(newRoleTd)
+	newTr.appendChild(newActionTd)
+
 
 	//	Appending the new tr to the tbody
 	tbody.appendChild(newTr)
-
-	saveListData()
 }
 
 /* 
@@ -229,14 +267,9 @@ const resetFields = () => {
 	document.getElementById("ename").focus()
 }
 
-//	Saves the list of information stored in the rows into local storage
-const saveListData = () => {
-	const list = document.getElementById("signup-list")
-	localStorage.setItem("signupList", list.innerHTML)
-}
-
 /*
- * Reads the values from the form fields and stores them in signupData.
+ * Reads the values from the form fields, stores them in signupData and adds
+ * that temporary object to the list of signups saved in local storage.
  *
  * return:  It does not return a value
  */
@@ -247,8 +280,13 @@ const saveSignupData = () => {
 		document.getElementById("email").value,
 		document.getElementById("roles").value
 	);
-	// Printing out the signup data
-	console.log(signupData);
+	// // Printing out the signup data
+	// console.log(signupData);
+
+	//	Adding the temporary object to the saved list
+	const signups = loadSignups();
+	signups.push(signupData);
+	saveSignups(signups);
 
 	//	Displaying the signup information to the table and deleting fields from the form.
 	displayData(signupData)
@@ -261,5 +299,5 @@ if (typeof window !== "undefined") {
 }
 
 // Allowing the functions to be accessed by a node module (Jest)
-module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, saveListData, resetFields };
+module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups };
 },{}]},{},[1]);

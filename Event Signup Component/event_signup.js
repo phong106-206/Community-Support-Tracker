@@ -226,18 +226,29 @@ const displayData = (signup) => {
 	let newNameTd = document.createElement("td")
 	let newEmailTd = document.createElement("td")
 	let newRoleTd = document.createElement("td")
+	let newActionTd = document.createElement("td")
+
+	//	Building the delete button
+	let newDeleteButton = document.createElement("button")
 
 	//	Adding the data to the new elements
 	newEventTd.textContent = signup.eventName
 	newNameTd.textContent = signup.representativeName
 	newEmailTd.textContent = signup.email
 	newRoleTd.textContent = signup.role
+	newDeleteButton.textContent = "Delete"
+	newDeleteButton.type = "button"
+
+	//	Appending the button to its td
+	newActionTd.appendChild(newDeleteButton)
 
 	// Appending the table data to the table row
 	newTr.appendChild(newEventTd)
 	newTr.appendChild(newNameTd)
 	newTr.appendChild(newEmailTd)
 	newTr.appendChild(newRoleTd)
+	newTr.appendChild(newActionTd)
+
 
 	//	Appending the new tr to the tbody
 	tbody.appendChild(newTr)
