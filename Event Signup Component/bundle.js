@@ -174,7 +174,55 @@ const saveSignups = (signups) => {
 };
 
 /*
- * Redraws the whole table from the array of signups.
+ * Groups the event names of the signups by role.
+ *
+ * param: signups  The array of signup objects
+ * return:         An object with the list of event names of each role
+ *                 (E.g { sponsor: ["Food Drive", "Gala"], participant: [],
+ *                 organizer: ["Cleanup"], volunteer: [] })
+ */
+const groupByRole = (signups) => {
+
+	const groups = {sponsor: [], participant: [], organizer: [], volunteer: []};
+
+	for (const signup of signups) {
+		groups[signup.role].push(signup.eventName);
+	}
+
+	return groups;
+};
+
+/*
+ * Shows the breakdown of signups by role in the upcoming events section. Each
+ * line has the role, how many signups it has and the names of its events.
+ *
+ * param: signups  The array of signup objects
+ * return:         It does not return a value
+ */
+const renderSummary = (signups) => {
+	const list = document.getElementById("role-summary")
+	const groups = groupByRole(signups)
+
+	//	Clearing the old summary
+	list.innerHTML = ""
+
+	//	Adding one line per role
+	for (const role in groups) {
+		const events = groups[role]
+		const newSummaryItem = document.createElement("li")
+		newSummaryItem.textContent = `${role} (${events.length})`
+
+		//	Adding the event names only if the role has signups
+		if (events.length > 0) {
+			newSummaryItem.textContent += `: ${events.join(", ")}`
+		}
+
+		list.appendChild(newSummaryItem)
+	}
+};
+
+/*
+ * Redraws the whole table and the summary from the array of signups.
  *
  * param: signups  The array of signup objects
  * return:         It does not return a value
@@ -183,10 +231,13 @@ const renderTable = (signups) => {
 	//	Clearing the old rows
 	document.getElementById("signup-list").innerHTML = ""
 
-	//	Drawing one row for each signup, passing its position in the array.
+	//	Drawing one row per signup, giving each its position in the array
 	for (let i = 0; i < signups.length; i++) {
 		displayData(signups[i], i)
 	}
+
+	//	Updating the summary with the same data
+	renderSummary(signups)
 };
 
 /*
@@ -198,7 +249,7 @@ const renderTable = (signups) => {
 const deleteSignup = (index) => {
 	const signups = loadSignups();
 
-	//	Removing one item starting at index position
+	//	Removing one item starting at that position
 	signups.splice(index, 1);
 
 	saveSignups(signups);
@@ -332,5 +383,5 @@ if (typeof window !== "undefined") {
 }
 
 // Allowing the functions to be accessed by a node module (Jest)
-module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups, renderTable, deleteSignup };
+module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups, renderTable, deleteSignup, groupByRole, renderSummary };
 },{}]},{},[1]);
