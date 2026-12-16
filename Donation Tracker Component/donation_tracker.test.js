@@ -22,7 +22,6 @@ beforeEach(() => {
     document.documentElement.innerHTML = html.toString();
 });
 
-
 // Part 1 Testing
 
 // Test 1: validate
@@ -187,30 +186,7 @@ test("return correct oject information", () => {
 
 // Part 2 Testing 
 
-
-// Test that donation table updates correctly after data is added to localstorage
-
-// describe("Donation Table updates correctly after data is added to localStorage", () => {
-// test("populates table rows from localStorage on load", () => {
-
-//     // Arange
-//     document.getElementById("charity_name").value = "";
-//     document.getElementById("charity_currency_amount").value = "-100.00";
-//     document.getElementById("charity_donation_date").value = "12-04-2000";
-//     document.getElementById("charity_comment_message").value = "CHICKEN MAN";
-
-//     //Act
-//     const result = displayData();
-
-//     // Assert
-//     expect(result).toEqual(false);
-
-//     })
-
-// })
-
-
-// load testing
+// array setup
 const sampleDonations = [
     {
         charityname: "Chicken Man",
@@ -374,10 +350,10 @@ test("update total when one donation is confirmed deleted.", () => {
     // Assert
     let total = document.getElementById("charity_total_amount_donated").textContent
 
-    expect(total).toBe("$300.00")
+    expect(total).toBe("$500.00")
     })
 
-test("update total when one donation is confirmed deleted.", () => {
+test("update total when all donations are confirmed deleted.", () => {
     localStorage.setItem("donations", JSON.stringify(sampleDonations));
     load();
     window.confirm = () => true;
@@ -394,33 +370,6 @@ test("update total when one donation is confirmed deleted.", () => {
     expect(total).toBe("$0.00")
     })
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 })
 

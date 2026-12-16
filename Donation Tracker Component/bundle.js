@@ -5,7 +5,6 @@
     Christopher Kuharski
 */
 
-
 // Create Temp Object
 
 let temporaryObjectLog = {}
@@ -47,7 +46,6 @@ const formFieldHasInput = (fieldElement) => {
     return true;
 
 };
-
 
 // Form Error Validation
 
@@ -179,9 +177,7 @@ const calculate = () => {
     return "$" + total.toFixed(2)
 }
 
-
 // Builds row using DOM methods
-
 
 const displayData = (donation) => {
 
@@ -206,7 +202,7 @@ const displayData = (donation) => {
                 let updatedDonations = [];
                 
                 for (let i = 0; i < donations.length; i++) {
-                    if (donations[i] === donation) {
+                    if (donations[i] !== donation) {
                         updatedDonations.push(donations[i])
                     }
                 }
@@ -217,7 +213,6 @@ const displayData = (donation) => {
                 localStorage.setItem("donations", JSON.stringify(donations));
             }
         })
-
 
         // Add the data to the elements.
 
@@ -235,9 +230,6 @@ const displayData = (donation) => {
         newTr.appendChild(newActionTd)
         tbody.appendChild(newTr)
 
-        // localStorage.setItem("donations", tbody.innerHTML)
-        // document.getElementById("bank_donation_tracker_forms").reset()
-        
     }
 
 const getTemporaryObject = () => {
@@ -253,23 +245,9 @@ if (typeof window !== "undefined") {
         form_has_errors,
         validate,
         processDonation,
-
-        // Test that the total donation amount updates when a record is delected.
-        // Test that donation table updates correctly after data is added to localstorage
         load,
-
-        // Test function for calculating the total donation amount.
         calculate,
-
-        // Test that donation table updates correctly after data is added to localstorage
-    
-
-        // Test that deleting a record updates the localStorage and table correctly.
-        // Test that the total donation amount updates when a record is delected.
         displayData
-        
-    
-
     };
 }
 
