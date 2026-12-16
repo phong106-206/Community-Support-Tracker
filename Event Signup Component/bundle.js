@@ -248,13 +248,17 @@ const renderTable = (signups) => {
  * return:       It does not return a value
  */
 const deleteSignup = (index) => {
-	const signups = loadSignups();
 
-	//	Removing one item starting at that position
-	signups.splice(index, 1);
+	let confirmMessage = confirm("Are you sure you want to delete this row?");
+	if (confirmMessage) {
+		const signups = loadSignups();
 
-	saveSignups(signups);
-	renderTable(signups);
+		//	Removing one item starting at that position
+		signups.splice(index, 1);
+
+		saveSignups(signups);
+		renderTable(signups);
+	}
 };
 
 /*
