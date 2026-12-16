@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Signup - Community Support Tracker</title>
     <link rel="stylesheet" href="../styles.css">
-    <script src="bundle.js"></script>
+    <script src="bundle.js" defer></script>
 </head>
 <body>
     <header>
-        <!-- <img src="images/logo_topleft.png" alt="Yarrow-Mullein Bank Logo"> -->
+        <img src="/images/logo_topleft.png" alt="Yarrow-Mullein Bank Logo">
         <div class="title">
             <h1>Yarrow-Mullein Bank</h1>
             <p>Community Support Tracker</p>
@@ -18,9 +18,9 @@
 
     <nav class="site-nav" aria-label="Main navigation">
         <a href="../template.html">Home</a>
-        <a href="../Donation Tracker Component/index.html">Donation Tracker</a>
-        <a href="../Volunteer Hours Tracker Component/">Volunteer Hours Tracker</a>
-        <a href="../Event Signup Component/event_signup.html">Event Signup</a>
+        <a href="../Donation Tracker Component/donation_tracker.html">Donation Tracker</a>
+        <a href="../Volunteer Hours Tracker Component/volunteer_hours.html">Volunteer Hours Tracker</a>
+        <a href="../Event Signup Component/event_signup.html"> Event Signup</a>
     </nav>
 
     <main>
@@ -34,19 +34,19 @@
                 <div class="form-field">
                     <label for="ename">Event Name:</label>
                     <input type="text" id="ename" name="ename">
-                    <div class="error" id="ename-error" aria-live="polite">* Please enter the event name.</div>
+                    <span class="error" id="ename-error" aria-live="polite">* Please enter the event name.</span>
                 </div>
 
                 <div class="form-field">
                     <label for="rname">Company Representative's Name:</label>
                     <input type="text" id="rname" name="rname">
-                    <div class="error" id="rname-error" aria-live="polite">* Please enter the company representative's name.</div>
+                    <span class="error" id="rname-error" aria-live="polite">* Please enter the company representative's name.</span>
                 </div>
 
                 <div class="form-field">
                     <label for="email">Representative's Email:</label>
                     <input type="email" id="email" name="email">
-                    <div class="error" id="email-error" aria-live="polite">* Please enter a valid email with an "@" symbol and ".".</div>
+                    <span class="error" id="email-error" aria-live="polite">* Please enter a valid email with an "@" symbol and ".".</span>
                 </div>
 
                 <div class="form-field">
@@ -58,15 +58,37 @@
                         <option value="organizer">Organizer</option>
                         <option value="volunteer">Volunteer</option>
                     </select>
-                    <div class="error" id="roles-error" aria-live="polite">* Please choose a role.</div>
+                    <span class="error" id="roles-error" aria-live="polite">* Please choose a role.</span>
                 </div>
             </fieldset>
 
             <button type="submit">Register</button>
             <button type="reset">Clear</button>
         </form>
-    </main>
 
+        <section id="signup-section">
+            <h2>Event Signups</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Company Representative's Name</th>
+                        <th>Representative's Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="signup-list">
+                    <!-- Here will be the saved information -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="summary-section">
+            <h2>Upcoming Events</h2>
+            <ul id="role-summary"></ul>
+        </section>
+    </main>
     <footer class="site-footer">
         <p>&copy; 2026 Yarrow-Mullein Bank | Community Support Tracker</p>
     </footer>

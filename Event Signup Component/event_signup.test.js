@@ -9,7 +9,8 @@
 const {
     formHasErrors, validateEmail, validateRole, getSignupData,
     validate, resetForm, init,
-    showError, hideAllErrors, formFieldHasInput, saveSignupData
+    showError, hideAllErrors, formFieldHasInput, saveSignupData,
+    renderSummary, saveSignups, renderTable, deleteSignup
 } = require("./event_signup");
 
 const fs = require("fs");
@@ -29,6 +30,9 @@ afterEach(() => {
     // Removes the logs of the spies to start each testy clean
     jest.restoreAllMocks();
 });
+
+
+// STAGE 1: Testing this methods only 
 
 /**
  * formHasErrors()
@@ -255,32 +259,34 @@ describe("getSignupData", () => {
 
 /**
  * submit the form with valid data
- * --- 1. temporary data object updated
- * --- 2. no error messages displayed
+ * --- 1. no error messages displayed
  */
 describe("submit the form with valid data", () => {
-    test("temporary data object updated with the form values", () => {
-        // Note that "spyOn" was used to know the output console, and mockImplementation is meant
-        // to avoid cluttered information on the terminal.
-        // Arrange
-        const consoleOutput = jest.spyOn(console, "log").mockImplementation(() => {});
-        const event = new Event("submit");
-        document.getElementById("ename").value = "Food Drive";
-        document.getElementById("rname").value = "Jeremy Fuentes";
-        document.getElementById("email").value = "jeremy@rrc.ca";
-        document.getElementById("roles").value = "sponsor";
+    // Previous message for testing: 1. temporary data object updated
 
-        // Act
-        validate(event);
+    // This test is no longer valid since I am not printing to the console anymore.
+    // test("temporary data object updated with the form values", () => {
+    //     // Note that "spyOn" was used to know the output console, and mockImplementation is meant
+    //     // to avoid cluttered information on the terminal.
+    //     // Arrange
+    //     const consoleOutput = jest.spyOn(console, "log").mockImplementation(() => {});
+    //     const event = new Event("submit");
+    //     document.getElementById("ename").value = "Food Drive";
+    //     document.getElementById("rname").value = "Jeremy Fuentes";
+    //     document.getElementById("email").value = "jeremy@rrc.ca";
+    //     document.getElementById("roles").value = "sponsor";
 
-        // Assert
-        expect(consoleOutput).toHaveBeenCalledWith({
-            eventName: "Food Drive",
-            representativeName: "Jeremy Fuentes",
-            email: "jeremy@rrc.ca",
-            role: "sponsor"
-        });
-    });
+    //     // Act
+    //     validate(event);
+
+    //     // Assert
+    //     expect(consoleOutput).toHaveBeenCalledWith({
+    //         eventName: "Food Drive",
+    //         representativeName: "Jeremy Fuentes",
+    //         email: "jeremy@rrc.ca",
+    //         role: "sponsor"
+    //     });
+    // });
 
     test("no error messages displayed", () => {
         // Arrange
@@ -471,31 +477,32 @@ describe("formFieldHasInput", () => {
     });
 });
 
-/**
- * saveSignupData()
- * --- 1. form values saved and printed
- */
-describe("saveSignupData", () => {
-    test("saves the form values and prints them", () => {
-        // Arrange
-        const consoleOutput = jest.spyOn(console, "log").mockImplementation(() => {});
-        document.getElementById("ename").value = "  Food Drive ";
-        document.getElementById("rname").value = "Jeremy Fuentes";
-        document.getElementById("email").value = "jeremy@rrc.ca";
-        document.getElementById("roles").value = "sponsor";
+// I commented this section since I no longer output anything to the console.
+// /**
+//  * saveSignupData()
+//  * --- 1. form values saved and printed
+//  */
+// describe("saveSignupData", () => {
+//     test("saves the form values and prints them", () => {
+//         // Arrange
+//         const consoleOutput = jest.spyOn(console, "log").mockImplementation(() => {});
+//         document.getElementById("ename").value = "  Food Drive ";
+//         document.getElementById("rname").value = "Jeremy Fuentes";
+//         document.getElementById("email").value = "jeremy@rrc.ca";
+//         document.getElementById("roles").value = "sponsor";
 
-        // Act
-        saveSignupData();
+//         // Act
+//         saveSignupData();
 
-        // Assert
-        expect(consoleOutput).toHaveBeenCalledWith({
-            eventName: "Food Drive",
-            representativeName: "Jeremy Fuentes",
-            email: "jeremy@rrc.ca",
-            role: "sponsor"
-        });
-    });
-});
+//         // Assert
+//         expect(consoleOutput).toHaveBeenCalledWith({
+//             eventName: "Food Drive",
+//             representativeName: "Jeremy Fuentes",
+//             email: "jeremy@rrc.ca",
+//             role: "sponsor"
+//         });
+//     });
+// });
 
 /**
  * resetForm()
@@ -557,3 +564,149 @@ describe("init", () => {
         expect(document.getElementById("email-error").style.display).toBe("none");
     });
 });
+
+
+// STAGE 2: Testing new methods
+
+// This was declared here to be used across the testing, so that I don't declare it many times.
+const signups = [
+	{eventName: "Food Drive", representativeName: "Ana Lopez", email: "ana@rrc.ca", role: "sponsor"},
+	{eventName: "Cleanup", representativeName: "Luis Perez", email: "luis@rrc.ca", role: "organizer"}
+];
+/*
+ * -- 1. summary generated by role
+ * -- 2. deleting a record updates localStorage and the table
+ * -- 3. summary updated when a record is deleted
+ */
+describe("summary and deletion", () => {
+
+    // Clearing the localStorage so that data saved by earlier tests doesn't affect these
+	beforeEach(() => {
+		localStorage.clear();
+	});
+
+	test("generates the upcoming events summary by role", () => {
+
+		// Act
+        window.confirm = () => true;
+		renderSummary(signups);
+
+		// Assert
+		const lines = document.querySelectorAll("#role-summary li");
+		expect(lines.length).toBe(4);
+		expect(lines[0].textContent).toBe("sponsor (1): Food Drive");
+		expect(lines[1].textContent).toBe("participant (0)");
+		expect(lines[2].textContent).toBe("organizer (1): Cleanup");
+		expect(lines[3].textContent).toBe("volunteer (0)");
+	});
+
+	test("deleting a record updates localStorage and the table", () => {
+		// Arrange
+		saveSignups(signups);
+		renderTable(signups);
+
+		// Act
+		deleteSignup(0);
+
+		// Assert
+		expect(JSON.parse(localStorage.getItem("signups"))).toEqual([signups[1]]);
+
+		const rows = document.querySelectorAll("#signup-list tr");
+		expect(rows.length).toBe(1);
+		expect(rows[0].textContent).toContain("Cleanup");
+	});
+
+	test("updates the summary when a record is deleted", () => {
+		// Arrange
+		saveSignups(signups);
+		renderTable(signups);
+
+		// Act
+		deleteSignup(0);
+
+		// Assert
+		const lines = document.querySelectorAll("#role-summary li");
+		expect(lines[0].textContent).toBe("sponsor (0)");
+		expect(lines[2].textContent).toBe("organizer (1): Cleanup");
+	});
+});
+
+/*
+ * -- 1. saved data displayed in the table when the page loads
+ * -- 2. a registered signup is saved and displayed
+ */
+describe("saved data is displayed", () => {
+    // This was declared here to be used across the testing, so that I don't declare it many times.
+	const signup = {eventName: "Gala", representativeName: "Maria Diaz", email: "maria@rrc.ca", role: "volunteer"};
+
+	beforeEach(() => {
+		localStorage.clear();
+	});
+
+	test("displays the data saved in localStorage when the page loads", () => {
+		// Arrange
+		localStorage.setItem("signups", JSON.stringify([signup]));
+
+		// Act
+		init();
+
+		// Assert
+		expect(document.querySelector("#signup-list tr").textContent).toContain("Gala");
+	});
+
+	test("saves and displays a signup registered with the form", () => {
+		// Arrange
+		init();
+		document.getElementById("ename").value = signup.eventName;
+		document.getElementById("rname").value = signup.representativeName;
+		document.getElementById("email").value = signup.email;
+		document.getElementById("roles").value = signup.role;
+
+		// Act
+		document.querySelector('button[type="submit"]').click();
+
+		// Assert
+		expect(JSON.parse(localStorage.getItem("signups"))).toEqual([signup]);
+		expect(document.querySelector("#signup-list tr").textContent).toContain("Gala");
+	});
+});
+
+/*
+ * -- 1. The button "delete" eliminates information from the local storage, table and signups summary
+ * -- 2. The record is kept when the deletion is performed.
+ */
+describe("delete button", () => {
+    // This was declared here to be used across the testing, so that I don't declare it many times.
+    beforeEach(() => {
+        localStorage.clear();
+    });
+
+    test("removes the signup when the button is clicked", () => {
+        // Arrange
+        const signup = {eventName: "Gala", representativeName: "Maria Diaz", email: "maria@rrc.ca", role: "volunteer"};
+        localStorage.setItem("signups", JSON.stringify([signup]));
+        init();
+
+        // Act
+        document.querySelector("#signup-list button").click();
+
+        // Assert
+        expect(JSON.parse(localStorage.getItem("signups"))).toEqual([]);
+        expect(document.querySelectorAll("#signup-list tr").length).toBe(0);
+    });
+
+    test("keeps the record when the deletion is cancelled", () => {
+        // Arrange
+        window.confirm = () => false;
+        saveSignups(signups);
+        renderTable(signups);
+
+        // Act
+        deleteSignup(0);
+
+        // Assert
+        expect(JSON.parse(localStorage.getItem("signups"))).toEqual(signups);
+        expect(document.querySelectorAll("#signup-list tr").length).toBe(2);
+    });
+});
+

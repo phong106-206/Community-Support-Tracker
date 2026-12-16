@@ -1,6 +1,6 @@
 /*
 	Community Support Tracker - Event Signup
-	December 8, 2026
+	December 13, 2026
 	Jeremy Fuentes Rivera Ramirez
  */
 
@@ -145,9 +145,124 @@ const formFieldHasInput = (fieldElement) => {
 	return true;
 }
 
+/*
+ * Gets the saved signups from local storage.
+ *
+ * return:  An array of signup objects. An empty array if nothing is saved
+ */
+const loadSignups = () => {
+	//	Starting with an empty list
+	let signups = [];
+
+	//	Converting the saved text into an array of objects
+	if (localStorage.getItem("signups")) {
+		signups = JSON.parse(localStorage.getItem("signups"));
+	}
+
+	return signups;
+};
 
 /*
- * Initializes the page. It hides the errors and connects the form events.
+ * Saves the array of signups into local storage.
+ *
+ * param: signups  The array of signup objects to save
+ * return:         It does not return a value
+ */
+const saveSignups = (signups) => {
+	localStorage.setItem("signups", JSON.stringify(signups));
+};
+
+/*
+ * Groups the event names of the signups by role.
+ *
+ * param: signups  The array of signup objects
+ * return:         An object with the list of event names of each role
+ *                 (E.g { sponsor: ["Food Drive", "Gala"], participant: [],
+ *                 organizer: ["Cleanup"], volunteer: [] })
+ */
+const groupByRole = (signups) => {
+
+	const groups = {sponsor: [], participant: [], organizer: [], volunteer: []};
+
+	for (const signup of signups) {
+		groups[signup.role].push(signup.eventName);
+	}
+
+	return groups;
+};
+
+/*
+ * Shows a summary of signups by role in the upcoming events section. Each
+ * line has the number of people in the role, and the different events that
+ * will occur.
+ *
+ * param: signups  The array of signup objects
+ * return:         It does not return a value
+ */
+const renderSummary = (signups) => {
+	const list = document.getElementById("role-summary")
+	const groups = groupByRole(signups)
+
+	//	Clearing the old summary
+	list.innerHTML = ""
+
+	//	Adding one line per role
+	for (const role in groups) {
+		const events = groups[role]
+		const newSummaryItem = document.createElement("li")
+		newSummaryItem.textContent = `${role} (${events.length})`
+
+		//	Adding the event names only if the role has signups
+		if (events.length > 0) {
+			newSummaryItem.textContent += `: ${events.join(", ")}`
+		}
+
+		list.appendChild(newSummaryItem)
+	}
+};
+
+/*
+ * Redraws the whole table and the summary from the array of signups.
+ *
+ * param: signups  The array of signup objects
+ * return:         It does not return a value
+ */
+const renderTable = (signups) => {
+	//	Clearing the old rows
+	document.getElementById("signup-list").innerHTML = ""
+
+	//	Drawing one row per signup, giving each its position in the array
+	for (let i = 0; i < signups.length; i++) {
+		displayData(signups[i], i)
+	}
+
+	//	Updating the summary with the same data
+	renderSummary(signups)
+};
+
+/*
+ * Removes a signup from local storage and updates the table.
+ *
+ * param: index  The position of the signup in the saved array
+ * return:       It does not return a value
+ */
+const deleteSignup = (index) => {
+
+	let confirmMessage = confirm("Are you sure you want to delete this row?");
+	if (confirmMessage) {
+		const signups = loadSignups();
+
+		//	Removing one item starting at that position
+		signups.splice(index, 1);
+
+		saveSignups(signups);
+		renderTable(signups);
+	}
+};
+
+/*
+ * Initializes the page. It hides the errors, loads the saved signups into
+ * the table and connects the form events.
  *
  * return:  It does not return a value
  */
@@ -155,6 +270,10 @@ const init = () => {
 	const form = document.getElementById("signup-application-form");
 
 	hideAllErrors();
+
+	//	Load the saved signups into the table
+	renderTable(loadSignups());
+
 	form.addEventListener("submit", validate);
 	form.addEventListener("reset", resetForm);
 };
@@ -177,20 +296,89 @@ const getSignupData = (eventName, representativeName, email, role) => ({
 	role: role
 });
 
+/**
+ * Create the elements for the data that will stored in them.
+ *
+ * param: signup  The given signup information
+ *        index   The position of the signup in the saved array
+ */
+const displayData = (signup, index) => {
+	//	Getting the id to store the other rows
+	let tbody = document.getElementById("signup-list")
+
+	//	Building the row and its tds
+	let newTr = document.createElement("tr")
+	let newEventTd = document.createElement("td")
+	let newNameTd = document.createElement("td")
+	let newEmailTd = document.createElement("td")
+	let newRoleTd = document.createElement("td")
+	let newActionTd = document.createElement("td")
+
+	//	Building the delete button
+	let newDeleteButton = document.createElement("button")
+
+	//	Adding the data to the new elements	
+	newEventTd.textContent = signup.eventName
+	newNameTd.textContent = signup.representativeName
+	newEmailTd.textContent = signup.email
+	newRoleTd.textContent = signup.role
+	newDeleteButton.textContent = "Delete"
+	newDeleteButton.type = "button"
+	
+	// Adding functionality to the "delete" button.
+	newDeleteButton.addEventListener("click", function () {
+		deleteSignup(index)
+	})
+
+	//	Appending the button to its td
+	newActionTd.appendChild(newDeleteButton)
+
+	// Appending the table data to the table row
+	newTr.appendChild(newEventTd)
+	newTr.appendChild(newNameTd)
+	newTr.appendChild(newEmailTd)
+	newTr.appendChild(newRoleTd)
+	newTr.appendChild(newActionTd)
+
+
+	//	Appending the new tr to the tbody
+	tbody.appendChild(newTr)
+}
+
+/* 
+* Resets the form's inputs because at this point the user data have been validated  
+* and current data is not needed.
+*/
+const resetFields = () => {
+	document.getElementById("ename").value = ""
+	document.getElementById("rname").value = ""
+	document.getElementById("email").value = ""
+	document.getElementById("roles").value = ""
+	document.getElementById("ename").focus()
+}
+
 /*
- * Reads the values from the form fields and stores them in signupData.
+ * Reads the values from the form fields, stores them in signupData and adds
+ * that temporary object to the list of signups saved in local storage.
  *
  * return:  It does not return a value
  */
 const saveSignupData = () => {
-	 	signupData = getSignupData(
+	signupData = getSignupData(
 		document.getElementById("ename").value,
 		document.getElementById("rname").value,
 		document.getElementById("email").value,
 		document.getElementById("roles").value
 	);
-	// Printing out the signup data
-	console.log(signupData);
+
+	//	Adding the temporary object to the saved list
+	const signups = loadSignups();
+	signups.push(signupData);
+	saveSignups(signups);
+
+	//	Displaying the signups in the table and deleting fields from the form.
+	renderTable(signups)
+	resetFields()
 };
 
 // Determining if the script is running in the browser
@@ -199,4 +387,4 @@ if (typeof window !== "undefined") {
 }
 
 // Allowing the functions to be accessed by a node module (Jest)
-module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init };
+module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups, renderTable, deleteSignup, groupByRole, renderSummary };
