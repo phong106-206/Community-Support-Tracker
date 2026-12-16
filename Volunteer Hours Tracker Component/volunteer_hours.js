@@ -300,6 +300,10 @@ document.addEventListener("DOMContentLoaded", () => {
 if (typeof module !== "undefined") {
     module.exports = {
         formHasErrors,
-        processVolunteer
+        processVolunteer,
+        loadVolunteerLogs,
+        calculateVolunteerTotal,
+        displayVolunteerLogs,
+        deleteVolunteerLog
     };
 }
