@@ -2,6 +2,9 @@
 // Temporary data object
 let temporaryVolunteerLog = {};
 
+// Volunteer records array
+let volunteerLogs = [];
+
 // Load function
 const load = () => {
     hideAllErrors();
@@ -26,6 +29,15 @@ const validate = (e) => {
         document.getElementById("volunteer-date").value,
         document.getElementById("experience-rating").value
     );
+
+    // Add the new record to the array
+    volunteerLogs.push(temporaryVolunteerLog);
+
+    // Save records to localStorage
+    saveVolunteerLogs();
+
+    // Update the volunteer records table and total table
+    displayVolunteerLogs();
 
     // Clear the form
     document.getElementById("volunteer-form").reset();
@@ -166,16 +178,134 @@ const hideAllErrors = () => {
     }
 }
 
+// Save data to localStorage
+const saveVolunteerLogs = () => {
+    localStorage.setItem("volunteerLogs", JSON.stringify(volunteerLogs));
+}
+
+// Load data from localStorage
+const loadVolunteerLogs = () => {
+    let saveLogs = localStorage.getItem("volunteerLogs");
+
+    if (saveLogs != null) {
+        volunteerLogs = JSON.parse(saveLogs);
+    } else {
+        volunteerLogs = [];
+    }
+}
+
+// Calculate total hours
+const calculateVolunteerTotal = () => {
+    let total = 0;
+
+    for (const log of volunteerLogs) {
+        total = total + log.hours;
+    }
+
+    return total;
+}
+
+// Delete volunteer record
+const deleteVolunteerLog = (LogId) => {
+    let confirmDelete = confirm("Are you sure you want to delete this volunteer record?");
+    
+    if (confirmDelete) {
+        let updatedLogs = [];
+
+        for (const log of volunteerLogs) {
+
+            if (log.id != LogId) {
+                updatedLogs.push(log);
+            }
+        }
+
+        volunteerLogs = updatedLogs;
+
+        saveVolunteerLogs();
+        displayVolunteerLogs();
+    }
+}
+
+// Display volunteer records
+const displayVolunteerLogs = () => {
+    let tableBody = document.getElementById("volunteer-table-body");
+
+    tableBody.innerHTML = "";
+
+    // Check whether records exist
+    if (volunteerLogs.length == 0) {
+        document.getElementById("volunteer-empty").style.display = "block";
+    } else {
+        document.getElementById("volunteer-empty").style.display = "none";
+
+        // Display each volunteer record 
+        for (const log of volunteerLogs) {
+            let row = document.createElement("tr");
+
+            // Charity name
+            let charityTd = document.createElement("td");
+            charityTd.textContent = log.charityName;
+            row.appendChild(charityTd);
+
+            // Hours volunteered
+            let hoursTd = document.createElement("td");
+            hoursTd.textContent = log.hours;
+            row.appendChild(hoursTd);
+
+            // Date 
+            let dateTd = document.createElement("td");
+            dateTd.textContent = log.date;
+            row.appendChild(dateTd);
+
+            // Experience rating
+            let ratingTd = document.createElement("td");
+            ratingTd.textContent = log.rating + " Star(s)";
+            row.appendChild(ratingTd);
+
+            // Delete button
+            let actionTd = document.createElement("td");
+            let deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+            deleteButton.className = "delete-button";
+            deleteButton.addEventListener("click", () => {
+                deleteVolunteerLog(log.id);
+            });
+            actionTd.appendChild(deleteButton);
+            row.appendChild(actionTd);
+
+            // Add volunteer record to table
+            tableBody.appendChild(row);
+        }
+    }
+
+    // Update total volunteer hours
+    document.getElementById("volunteer-total").textContent = calculateVolunteerTotal();
+}
+
+// Load saved records
+const loadSavedVolunteerLogs = () => {
+    loadVolunteerLogs();
+    displayVolunteerLogs();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // STAGE ONE: Set up form validation
     load();
+
+    // STAGE TWO: load saved volunteer records
+    loadSavedVolunteerLogs();
 })
 
 if (typeof module !== "undefined") {
     module.exports = {
         formHasErrors,
-        processVolunteer
+        processVolunteer,
+        loadVolunteerLogs,
+        calculateVolunteerTotal,
+        displayVolunteerLogs,
+        deleteVolunteerLog
     };
 }
 },{}]},{},[1]);
