@@ -193,8 +193,9 @@ const groupByRole = (signups) => {
 };
 
 /*
- * Shows the breakdown of signups by role in the upcoming events section. Each
- * line has the role, how many signups it has and the names of its events.
+ * Shows a summary of signups by role in the upcoming events section. Each
+ * line has the number of people in the role, and the different events that
+ * will occur.
  *
  * param: signups  The array of signup objects
  * return:         It does not return a value

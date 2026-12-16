@@ -670,7 +670,7 @@ describe("saved data is displayed", () => {
 });
 
 /*
- * -- 1. The button delete eliminates information from the local storage, table and signups summary
+ * -- 1. The button "delete" eliminates information from the local storage, table and signups summary
  */
 describe("delete button", () => {
     // This was declared here to be used across the testing, so that I don't declare it many times.
