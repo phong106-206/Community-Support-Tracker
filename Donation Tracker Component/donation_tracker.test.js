@@ -6,7 +6,9 @@
  */
 
 // Imports method from the script we are testing
-const { getTemporaryObject, form_has_errors, validate, processDonation } = require("./donation_tracker");
+const { getTemporaryObject, form_has_errors, validate, processDonation,
+    load, calculate, displayData, 
+ } = require("./donation_tracker");
 
 const fs = require("fs");
 const path = require("path");
@@ -20,8 +22,7 @@ beforeEach(() => {
     document.documentElement.innerHTML = html.toString();
 });
 
-
-
+// Part 1 Testing
 
 // Test 1: validate
 describe("validate", () => {
@@ -182,3 +183,193 @@ test("return correct oject information", () => {
         expect(result.amount).toEqual("100.00")
     });
 });
+
+// Part 2 Testing 
+
+// array setup
+const sampleDonations = [
+    {
+        charityname: "Chicken Man",
+        amount: "300",
+        date: "12-04-2000",
+        comment: "Thank you"
+    },
+    {
+        charityname: "Red Cross",
+        amount: "500",
+        date: "13-04-2000",
+        comment: "Thank you"
+    }
+]
+
+describe("load()", () => {
+test("display donations saved in localStorage", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify(sampleDonations))
+
+    //Act
+    load();
+
+    // Assert
+    let rows = document.querySelectorAll("#donation_line_input tr");
+
+    expect(rows.length).toBe(2);
+    expect(rows[0].textContent).toContain("Chicken Man");
+    expect(rows[1].textContent).toContain("Red Cross");
+
+    })
+
+    test("display an empty table when there are no doations", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify([]))
+
+    //Act
+    load();
+
+    // Assert
+    let rows = document.querySelectorAll("#donation_line_input tr");
+
+    expect(rows.length).toBe(0);
+    })  
+})
+
+// 
+describe("displayData())", () => {
+test("display the charity name", () => {
+    // Arrange
+    let donation = sampleDonations[0]
+
+    //Act
+    displayData(donation);
+
+    // Assert
+    let rows = document.querySelectorAll("#donation_line_input tr");
+
+    expect(rows[0].textContent).toContain("Chicken Man");
+
+    })
+
+test("display the charity amount and date", () => {
+    // Arrange
+    let donation = sampleDonations[0]
+
+    //Act
+    displayData(donation);
+
+    // Assert
+    let rows = document.querySelectorAll("#donation_line_input tr");
+
+    expect(rows[0].textContent).toContain("300");
+    expect(rows[0].textContent).toContain("12-04-2000");
+
+    })
+
+test("display the charity comment and delete button", () => {
+    // Arrange
+    let donation = sampleDonations[0]
+
+    //Act
+    displayData(donation);
+
+    // Assert
+    let rows = document.querySelectorAll("#donation_line_input tr");
+
+    expect(rows[0].textContent).toContain("Thank you");
+    expect(rows[0].querySelector("button").textContent).toBe("Delete");
+
+    })
+
+})
+
+// Calculate the donation amount total
+
+describe("calculate())", () => {
+test("display the total amount in table of donations", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify(sampleDonations));
+    load();
+    //Act
+    let total = calculate()
+
+    // Assert
+    expect(total).toEqual("$800.00");
+    })
+
+test("display the total amount in table of donations", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify([]));
+    load();
+    //Act
+    let total = calculate()
+
+    // Assert
+    expect(total).toEqual("$0.00");
+    })
+
+// Deleting a record updates the localStorage and table correctly.
+
+describe("Delete donation", () => {
+test("delete a donation from localStorage", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify(sampleDonations));
+    load();
+    window.confirm = () => true;
+
+    //Act
+    document.querySelector("#donation_line_input button").click();
+
+    // Assert
+    let savedDonation = JSON.parse(localStorage.getItem("donations"))
+
+    expect(savedDonation.length).toBe(1)
+    })
+
+test("does not delete a donation from localStorage when the user cancels.", () => {
+    // Arrange
+    localStorage.setItem("donations", JSON.stringify(sampleDonations));
+    load();
+    window.confirm = () => false;
+
+    //Act
+    document.querySelector("#donation_line_input button").click();
+
+    // Assert
+    let savedDonation = JSON.parse(localStorage.getItem("donations"))
+
+    expect(savedDonation.length).toBe(2)
+    })
+
+test("update total when one donation is confirmed deleted.", () => {
+    localStorage.setItem("donations", JSON.stringify(sampleDonations));
+    load();
+    window.confirm = () => true;
+
+    //Act
+    document.querySelector("#donation_line_input button").click();
+
+    // Assert
+    let total = document.getElementById("charity_total_amount_donated").textContent
+
+    expect(total).toBe("$500.00")
+    })
+
+test("update total when all donations are confirmed deleted.", () => {
+    localStorage.setItem("donations", JSON.stringify(sampleDonations));
+    load();
+    window.confirm = () => true;
+
+    //Act
+    let button = document.querySelectorAll("#donation_line_input button");
+
+    button[0].click()
+
+    document.querySelector("#donation_line_input button").click();
+    // Assert
+    let total = document.getElementById("charity_total_amount_donated").textContent
+
+    expect(total).toBe("$0.00")
+    })
+})
+
+})
+

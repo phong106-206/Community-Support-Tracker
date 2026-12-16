@@ -9,30 +9,25 @@
 
 let temporaryObjectLog = {}
 
-const getTemporaryObject = () => {
-    return temporaryObjectLog;
-}
+let donations = []
 
 // Setup for event listeners
-
 
 const load = () => {
     hide_all_errors();
 
+    if (localStorage.getItem("donations")) {
+        donations = JSON.parse(localStorage.getItem("donations"));
+        for (const donation of donations) {
+            displayData(donation)
+        }
+        
+        document.getElementById("charity_total_amount_donated").textContent = calculate();
+    
+    }
     document.getElementById("bank_donation_tracker_forms").addEventListener("submit", validate)
-    // document.getElementById("bank_donation_tracker_forms").addEventListener("delete_row", resetLine)
-    // document.getElementById("delete_row").addEventListener("click", delete_button)
+
 }
-
-
-// Clear row of data
-
-const delete_button = () => {
-    document.getElementById("button").innerHTML = ""
-    localStorage.removeItem("data_mark")
-    document.getElementById("delete_row").style.display = "none"
-}
-
 
 // Reset all errors messages on the page.
 
@@ -52,11 +47,12 @@ const formFieldHasInput = (fieldElement) => {
 
 };
 
-
 // Form Error Validation
 
 const validate = (e) => {
+    if (e) {
     e.preventDefault();
+    }
 
     hide_all_errors();
 
@@ -67,15 +63,17 @@ const validate = (e) => {
         return false;
     }
     
-    temporaryObjectLog = processDonation(
+        temporaryObjectLog = processDonation(
         document.getElementById("charity_name").value,
         document.getElementById("charity_currency_amount").value,
         document.getElementById("charity_donation_date").value,
         document.getElementById("charity_comment_message").value,
     )
 
+    checkData()
     document.getElementById("bank_donation_tracker_forms").reset()
     return true;
+
 }
 
 const processDonation = (charityname, amount, date, comment) => {
@@ -88,23 +86,6 @@ const processDonation = (charityname, amount, date, comment) => {
     }
     return donationLog
 }
-
-// Delete line validation
-
-const resetLine = (e) => {
-    if (confirm("Are you sure you want to remove this donation?")) {
-        hide_all_errors();
-        document.getElementById("charity_name").focus();
-        return true;
-    }
-
-    // Prevent form from resetting
-    e.preventDefault();
-
-    return false;
-
-}
-
 
 const form_has_errors = () => {
     let errorFlag = false
@@ -128,10 +109,10 @@ const form_has_errors = () => {
     }
 }
 
+    // Regular Expression for validating Donation Amount
+    // No $ or , required.
 
-    // Regular Expression for validating Donation Date (YYYY-MM-DD)
-
-    let regex_amount = /^\$?(0|[1-9]\d{0,2}(,\d{3})*|[1-9]\d*)(\.\d{2})?$/;
+    let regex_amount = /^\d+(\.\d{1,2})?$/
 
     // Donation Amount
 
@@ -149,6 +130,8 @@ const form_has_errors = () => {
         errorFlag = true;
     }
 
+    // Regular Expression for validating Donation Date (DD-MM-YYYY)
+
     let regex_date = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
 
     // Donation Date
@@ -164,26 +147,109 @@ const form_has_errors = () => {
         if(!errorFlag) {
             donation_date.focus()
             donation_date.select()
-
         }
         errorFlag = true;
     }
 
-
     return errorFlag;
 
+}
 
+// Storage Section
+// Store in local storage
+
+const checkData = (e) => {
+
+    donations.push(temporaryObjectLog);
+    displayData(temporaryObjectLog);
+
+    document.getElementById("charity_total_amount_donated").textContent = calculate();
+    localStorage.setItem("donations", JSON.stringify(donations));
+}
+
+const calculate = () => {
+    let total = 0;
+
+    for (const item of donations) {
+        total = total +  Number(item.amount)
+    }
+
+    return "$" + total.toFixed(2)
+}
+
+// Builds row using DOM methods
+
+const displayData = (donation) => {
+
+        let tbody = document.getElementById("donation_line_input")
+
+        // Create table element using DOM.
+
+        let newTr = document.createElement("tr")
+
+        let newCharityNameTd = document.createElement("td")
+        let newCharityCurrencyAmountTd = document.createElement("td")
+        let newCharityDonationDateTd = document.createElement("td")
+        let newCharityCommentMessageTd = document.createElement("td")
+        let newActionTd = document.createElement("td")
+        let deleteBtn = document.createElement("button")
+
+        deleteBtn.type = "button"
+        deleteBtn.textContent = "Delete"
+
+        deleteBtn.addEventListener("click", () => {
+            if (confirm("Are you sure you want to remove this donation?")) {
+                let updatedDonations = [];
+                
+                for (let i = 0; i < donations.length; i++) {
+                    if (donations[i] !== donation) {
+                        updatedDonations.push(donations[i])
+                    }
+                }
+                donations = updatedDonations
+                newTr.remove()
+
+                document.getElementById("charity_total_amount_donated").textContent = calculate();
+                localStorage.setItem("donations", JSON.stringify(donations));
+            }
+        })
+
+        // Add the data to the elements.
+
+        newCharityNameTd.textContent = donation.charityname
+        newCharityCurrencyAmountTd.textContent = "$" + Number(donation.amount).toFixed(2)
+        newCharityDonationDateTd.textContent = donation.date
+        newCharityCommentMessageTd.textContent = donation.comment
+
+        newActionTd.appendChild(deleteBtn)
+
+        newTr.appendChild(newCharityNameTd)
+        newTr.appendChild(newCharityCurrencyAmountTd)
+        newTr.appendChild(newCharityDonationDateTd)
+        newTr.appendChild(newCharityCommentMessageTd)
+        newTr.appendChild(newActionTd)
+        tbody.appendChild(newTr)
+
+    }
+
+const getTemporaryObject = () => {
+    return temporaryObjectLog;
 }
 
 document.addEventListener("DOMContentLoaded", load);
 
 if (typeof window !== "undefined") {
     module.exports = {
-        load,
+        
         getTemporaryObject,
         form_has_errors,
         validate,
-        processDonation
+        processDonation,
+        load,
+        calculate,
+        displayData
     };
 }
+
+
 },{}]},{},[1]);
