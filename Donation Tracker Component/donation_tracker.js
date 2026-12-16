@@ -216,7 +216,7 @@ const displayData = (donation) => {
         // Add the data to the elements.
 
         newCharityNameTd.textContent = donation.charityname
-        newCharityCurrencyAmountTd.textContent = "$" + donation.amount
+        newCharityCurrencyAmountTd.textContent = "$" + Number(donation.amount).toFixed(2)
         newCharityDonationDateTd.textContent = donation.date
         newCharityCommentMessageTd.textContent = donation.comment
 
