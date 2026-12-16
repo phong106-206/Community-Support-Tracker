@@ -173,6 +173,38 @@ const saveSignups = (signups) => {
 };
 
 /*
+ * Redraws the whole table from the array of signups.
+ *
+ * param: signups  The array of signup objects
+ * return:         It does not return a value
+ */
+const renderTable = (signups) => {
+	//	Clearing the old rows
+	document.getElementById("signup-list").innerHTML = ""
+
+	//	Drawing one row for each signup, passing its position in the array.
+	for (let i = 0; i < signups.length; i++) {
+		displayData(signups[i], i)
+	}
+};
+
+/*
+ * Removes a signup from local storage and updates the table.
+ *
+ * param: index  The position of the signup in the saved array
+ * return:       It does not return a value
+ */
+const deleteSignup = (index) => {
+	const signups = loadSignups();
+
+	//	Removing one item starting at index position
+	signups.splice(index, 1);
+
+	saveSignups(signups);
+	renderTable(signups);
+};
+
+/*
  * Initializes the page. It hides the errors, loads the saved signups into
  * the table and connects the form events.
  *
@@ -184,10 +216,7 @@ const init = () => {
 	hideAllErrors();
 
 	//	Load the saved signups into the table
-	const signups = loadSignups();
-	for (const signup of signups) {
-		displayData(signup);
-	}
+	renderTable(loadSignups());
 
 	form.addEventListener("submit", validate);
 	form.addEventListener("reset", resetForm);
@@ -215,8 +244,9 @@ const getSignupData = (eventName, representativeName, email, role) => ({
  * Create the elements for the data that will stored in them.
  *
  * param: signup  The given signup information
+ *        index   The position of the signup in the saved array
  */
-const displayData = (signup) => {
+const displayData = (signup, index) => {
 	//	Getting the id to store the other rows
 	let tbody = document.getElementById("signup-list")
 
@@ -231,13 +261,18 @@ const displayData = (signup) => {
 	//	Building the delete button
 	let newDeleteButton = document.createElement("button")
 
-	//	Adding the data to the new elements
+	//	Adding the data to the new elements	
 	newEventTd.textContent = signup.eventName
 	newNameTd.textContent = signup.representativeName
 	newEmailTd.textContent = signup.email
 	newRoleTd.textContent = signup.role
 	newDeleteButton.textContent = "Delete"
 	newDeleteButton.type = "button"
+	
+	// Adding functionality to the "delete" button.
+	newDeleteButton.addEventListener("click", function () {
+		deleteSignup(index)
+	})
 
 	//	Appending the button to its td
 	newActionTd.appendChild(newDeleteButton)
@@ -279,16 +314,14 @@ const saveSignupData = () => {
 		document.getElementById("email").value,
 		document.getElementById("roles").value
 	);
-	// // Printing out the signup data
-	// console.log(signupData);
 
 	//	Adding the temporary object to the saved list
 	const signups = loadSignups();
 	signups.push(signupData);
 	saveSignups(signups);
 
-	//	Displaying the signup information to the table and deleting fields from the form.
-	displayData(signupData)
+	//	Displaying the signups in the table and deleting fields from the form.
+	renderTable(signups)
 	resetFields()
 };
 
@@ -298,4 +331,4 @@ if (typeof window !== "undefined") {
 }
 
 // Allowing the functions to be accessed by a node module (Jest)
-module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups };
+module.exports = { validate, formHasErrors, validateEmail, validateRole, showError, hideAllErrors, resetForm, getSignupData, saveSignupData, formFieldHasInput, init, displayData, resetFields, loadSignups, saveSignups, renderTable, deleteSignup };
